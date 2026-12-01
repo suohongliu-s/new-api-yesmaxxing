@@ -39,6 +39,10 @@ added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
   also shown as a footer line on the sign-in, sign-up, forgot-password and
   About pages, followed by a "Source code" link to this modified version
   (AGPLv3 Section 13; SOURCE_CODE_URL in project-attribution-notice.tsx).
+- The dashboard Overview setup guide has rewritten copy and its example
+  request uses the Messages format with a preferred Claude model (Chat
+  Completions for other models); it lists base URL, key and model, and adds a
+  Docs shortcut when a docs link is configured.
 
 ==== Third-Party Notices ====
 

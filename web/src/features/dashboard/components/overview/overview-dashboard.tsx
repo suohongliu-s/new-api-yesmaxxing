@@ -21,6 +21,7 @@ import { Link } from '@tanstack/react-router'
 import {
   ArrowRight,
   BookOpen,
+  Boxes,
   Check,
   ChevronDown,
   ChevronUp,
@@ -29,11 +30,11 @@ import {
   CreditCard,
   FileText,
   KeyRound,
+  Link2,
   ListChecks,
   RadioTower,
-  ShieldCheck,
+  Tags,
   TerminalSquare,
-  Timer,
   type LucideIcon,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -51,6 +52,7 @@ import { IconBadge, type IconBadgeTone } from '@/components/ui/icon-badge'
 import { fetchTokenKey, getApiKeys } from '@/features/keys/api'
 import type { ApiKey } from '@/features/keys/types'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
+import { useStatus } from '@/hooks/use-status'
 import { getUserModels } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 import { MOTION_TRANSITION } from '@/lib/motion'
@@ -63,6 +65,12 @@ import {
   useApiInfo,
   useDashboardContentVisibility,
 } from '../../hooks/use-status-data'
+import {
+  buildCurlCommand,
+  normalizeBaseUrl,
+  pickExampleModel,
+  PREFERRED_EXAMPLE_MODEL,
+} from '../../lib/setup-guide-request'
 import { AnnouncementsPanel } from './announcements-panel'
 import { ApiInfoPanel } from './api-info-panel'
 import { FAQPanel } from './faq-panel'
@@ -74,14 +82,13 @@ const SETUP_GUIDE_VISIBILITY_STORAGE_KEY =
   'dashboard_overview_setup_guide_expanded'
 
 const SETUP_GUIDE_CODE_PATTERN = [
-  'const request = await client.responses.create({',
-  "  model: 'gpt-4.1-mini',",
-  "  input: 'Start routing traffic',",
+  'const message = await client.messages.create({',
+  `  model: '${PREFERRED_EXAMPLE_MODEL}',`,
+  '  max_tokens: 1024,',
+  "  messages: [{ role: 'user', content: 'Hello' }],",
   '})',
   '',
-  'if (request.output_text) {',
-  '  console.log(request.output_text)',
-  '}',
+  'console.log(message.content)',
 ].join('\n')
 
 type DashboardActionPath =
@@ -100,16 +107,15 @@ interface StartStep {
   completed: boolean
 }
 
-interface QuickAction {
+type QuickAction = {
   title: string
   description: string
-  to: DashboardActionPath
   icon: LucideIcon
   adminOnly?: boolean
-}
+} & ({ to: DashboardActionPath; href?: never } | { href: string; to?: never })
 
 interface RequestExample {
-  endpoint: string
+  baseUrl: string
   model: string
   keyName: string
   keyId?: number
@@ -145,21 +151,6 @@ function getCurrentOrigin(): string {
   return window.location.origin
 }
 
-function normalizeEndpoint(sourceUrl?: string): string {
-  const fallback = `${getCurrentOrigin()}/v1/chat/completions`
-  const trimmed = sourceUrl?.trim()
-  if (!trimmed) return fallback
-
-  const withoutTrailingSlash = trimmed.replace(/\/+$/, '')
-  if (withoutTrailingSlash.endsWith('/v1/chat/completions')) {
-    return withoutTrailingSlash
-  }
-  if (withoutTrailingSlash.endsWith('/v1')) {
-    return `${withoutTrailingSlash}/chat/completions`
-  }
-  return `${withoutTrailingSlash}/v1/chat/completions`
-}
-
 function getPreferredKey(keys: ApiKey[]): ApiKey | null {
   return keys.find((item) => item.status === 1) ?? keys[0] ?? null
 }
@@ -168,19 +159,6 @@ function formatDisplayKey(key?: string): string {
   if (!key) return 'sk-...'
   if (key.length <= 14) return key
   return `${key.slice(0, 7)}...${key.slice(-4)}`
-}
-
-function buildCurlCommand(args: {
-  endpoint: string
-  apiKey: string
-  model: string
-}): string {
-  return [
-    `curl ${args.endpoint} \\`,
-    '  -H "Content-Type: application/json" \\',
-    `  -H "Authorization: Bearer ${args.apiKey}" \\`,
-    `  -d '{"model":"${args.model}","messages":[{"role":"user","content":"Say hello in one sentence."}]}'`,
-  ].join('\n')
 }
 
 function SetupGuideBackdrop(props: { compact?: boolean }) {
@@ -287,11 +265,14 @@ function RequestPreview(props: {
   const [isCopying, setIsCopying] = useState(false)
   const { copyToClipboard } = useCopyToClipboard({ notify: false })
   const previewCurl = buildCurlCommand({
-    endpoint: props.example.endpoint,
+    baseUrl: props.example.baseUrl,
     apiKey: props.example.displayKey,
     model: props.example.model,
   })
-  const previewLines = previewCurl.split('\n')
+  // Lines can repeat, so each line is keyed by its position.
+  const previewLines = previewCurl
+    .split('\n')
+    .map((text, position) => ({ id: `line-${position}`, text }))
   const handleCopyRequest = async () => {
     if (!props.example.keyId || isCopying) return
 
@@ -305,7 +286,7 @@ function RequestPreview(props: {
       }
 
       const realCurl = buildCurlCommand({
-        endpoint: props.example.endpoint,
+        baseUrl: props.example.baseUrl,
         apiKey: `sk-${key}`,
         model: props.example.model,
       })
@@ -350,7 +331,7 @@ function RequestPreview(props: {
             <div className='text-muted-foreground truncate text-xs'>
               {props.example.ready
                 ? props.example.keyName
-                : t('Create an API key to unlock the real request')}
+                : t('Create an API key to copy a ready-to-run request')}
             </div>
           </div>
         </div>
@@ -382,11 +363,11 @@ function RequestPreview(props: {
         <div className='flex flex-col gap-1 overflow-hidden'>
           {previewLines.map((line) => (
             <code
-              key={line}
-              className='text-muted-foreground truncate'
-              title={line}
+              key={line.id}
+              className='text-muted-foreground truncate whitespace-pre'
+              title={line.text}
             >
-              {line}
+              {line.text}
             </code>
           ))}
         </div>
@@ -401,15 +382,18 @@ function RequestPreview(props: {
               key={signal.label}
               className='bg-muted/40 flex items-center justify-between gap-3 rounded-xl px-3 py-2'
             >
-              <span className='flex min-w-0 items-center gap-2'>
+              <span className='flex shrink-0 items-center gap-2'>
                 <IconBadge tone={signal.tone} size='xs'>
                   <Icon />
                 </IconBadge>
-                <span className='truncate text-xs font-medium'>
+                <span className='text-xs font-medium whitespace-nowrap'>
                   {signal.label}
                 </span>
               </span>
-              <span className='text-muted-foreground shrink-0 text-xs'>
+              <span
+                className='text-muted-foreground min-w-0 truncate text-right text-xs'
+                title={signal.value}
+              >
                 {signal.value}
               </span>
             </div>
@@ -420,6 +404,11 @@ function RequestPreview(props: {
   )
 }
 
+function renderQuickActionLink(action: QuickAction) {
+  if (action.to) return <Link to={action.to} />
+  return <a href={action.href} target='_blank' rel='noopener noreferrer' />
+}
+
 function QuickActionItem(props: { action: QuickAction }) {
   const Icon = props.action.icon
 
@@ -427,7 +416,7 @@ function QuickActionItem(props: { action: QuickAction }) {
     <Button
       variant='outline'
       className='h-auto justify-start rounded-xl px-3 py-3 text-left'
-      render={<Link to={props.action.to} />}
+      render={renderQuickActionLink(props.action)}
     >
       <span className='bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg'>
         <Icon className='size-4' aria-hidden='true' />
@@ -452,7 +441,7 @@ function CompactQuickAction(props: { action: QuickAction }) {
       variant='outline'
       size='sm'
       className='bg-background/70 h-8 min-w-24 gap-1.5 px-2.5'
-      render={<Link to={props.action.to} />}
+      render={renderQuickActionLink(props.action)}
     >
       <Icon data-icon='inline-start' />
       <span>{props.action.title}</span>
@@ -466,6 +455,9 @@ export function OverviewDashboard() {
   const setupGuideToggleRef = useRef<HTMLButtonElement>(null)
   const user = useAuthStore((state) => state.auth.user)
   const { items: apiInfoItems } = useApiInfo()
+  const { status } = useStatus()
+  const docsLink =
+    typeof status?.docs_link === 'string' ? status.docs_link.trim() : ''
   const {
     apiInfo: showApiInfoPanel,
     announcements: showAnnouncementsPanel,
@@ -508,21 +500,21 @@ export function OverviewDashboard() {
     () => [
       {
         title: t('Create API Key'),
-        description: t('Create a key for your app or service'),
+        description: t('Create a key for your app or tool'),
         to: '/keys',
         icon: KeyRound,
         completed: Boolean(preferredKey),
       },
       {
         title: t('Add credits'),
-        description: t('Keep enough balance before production traffic'),
+        description: t('Top up your balance to start sending requests'),
         to: '/wallet',
         icon: CreditCard,
         completed: remainQuota > 0 || usedQuota > 0,
       },
       {
         title: t('Send a request'),
-        description: t('Verify routing with Playground or your client'),
+        description: t('Try the Playground, or copy the request on this page'),
         to: '/playground',
         icon: TerminalSquare,
         completed: requestCount > 0,
@@ -531,11 +523,11 @@ export function OverviewDashboard() {
     [preferredKey, remainQuota, requestCount, t, usedQuota]
   )
 
-  const quickActions = useMemo<QuickAction[]>(
-    () => [
+  const quickActions = useMemo<QuickAction[]>(() => {
+    const actions: QuickAction[] = [
       {
         title: t('API Keys'),
-        description: t('Create a key for your app or service'),
+        description: t('Create and manage your keys'),
         to: '/keys',
         icon: KeyRound,
       },
@@ -548,66 +540,76 @@ export function OverviewDashboard() {
       },
       {
         title: t('Usage Logs'),
-        description: t('Inspect requests, errors, and billing details'),
+        description: t('Every request and what it cost'),
         to: '/usage-logs',
         icon: FileText,
       },
       {
-        title: t('Pricing'),
-        description: t('Review model rates before scaling traffic'),
+        title: t('Model Square'),
+        description: t('Models you can call and their prices'),
         to: '/pricing',
-        icon: BookOpen,
+        icon: Tags,
       },
-    ],
-    [t]
-  )
+    ]
+    if (docsLink) {
+      actions.push({
+        title: t('Docs'),
+        description: t('Python, TypeScript and Claude Code examples'),
+        href: docsLink,
+        icon: BookOpen,
+      })
+    }
+    return actions
+  }, [docsLink, t])
 
   const visibleQuickActions = useMemo(
     () => quickActions.filter((action) => !action.adminOnly || isAdmin),
     [isAdmin, quickActions]
   )
 
-  const heroSignals = useMemo<HeroSignal[]>(
-    () => [
-      {
-        label: t('Route active'),
-        value: apiInfoItems.length > 0 ? t('Online') : t('Current domain'),
-        icon: RadioTower,
-        tone: 'info',
-      },
-      {
-        label: t('Auth configured'),
-        value: preferredKey ? t('Secured') : t('Needs API key'),
-        icon: ShieldCheck,
-        tone: 'success',
-      },
-      {
-        label: t('Model selected'),
-        value: modelsQuery.data?.[0] ?? t('Loading'),
-        icon: Timer,
-        tone: 'chart-4',
-      },
-    ],
-    [apiInfoItems.length, modelsQuery.data, preferredKey, t]
-  )
-
   const requestExample = useMemo<RequestExample>(() => {
-    const endpoint = normalizeEndpoint(apiInfoItems[0]?.url)
-    const model = modelsQuery.data?.[0] ?? 'gpt-4o-mini'
-    const keyName = preferredKey?.name ?? t('No API key yet')
-    const ready = Boolean(preferredKey?.id && model)
+    const baseUrl = normalizeBaseUrl(apiInfoItems[0]?.url, getCurrentOrigin())
+    const model = pickExampleModel(modelsQuery.data)
+    const displayKey = preferredKey
+      ? formatDisplayKey(`sk-${preferredKey.key}`)
+      : 'sk-...'
+    const keyName = preferredKey
+      ? preferredKey.name || displayKey
+      : t('Not created yet')
 
     return {
-      endpoint,
+      baseUrl,
       model,
       keyName,
       keyId: preferredKey?.id,
-      displayKey: preferredKey
-        ? formatDisplayKey(`sk-${preferredKey.key}`)
-        : 'sk-...',
-      ready,
+      displayKey,
+      ready: Boolean(preferredKey?.id),
     }
   }, [apiInfoItems, modelsQuery.data, preferredKey, t])
+
+  const heroSignals = useMemo<HeroSignal[]>(
+    () => [
+      {
+        label: t('Base URL'),
+        value: requestExample.baseUrl,
+        icon: Link2,
+        tone: 'info',
+      },
+      {
+        label: t('API key'),
+        value: requestExample.keyName,
+        icon: KeyRound,
+        tone: 'success',
+      },
+      {
+        label: t('Model'),
+        value: requestExample.model,
+        icon: Boxes,
+        tone: 'chart-4',
+      },
+    ],
+    [requestExample, t]
+  )
 
   const completedStepCount = startSteps.filter((step) => step.completed).length
   const setupComplete = completedStepCount === startSteps.length
@@ -665,11 +667,11 @@ export function OverviewDashboard() {
                               {t('Get started')}
                             </div>
                             <h3 className='text-xl font-semibold tracking-tight sm:text-2xl'>
-                              {t('Build on your API gateway in minutes')}
+                              {t('From key to first response in three steps')}
                             </h3>
                             <p className='text-muted-foreground max-w-xl text-sm leading-relaxed'>
                               {t(
-                                'A focused home for keys, balance, routing, and service health.'
+                                'Your SDKs and tools work as they are. Change the base URL and use your key.'
                               )}
                             </p>
                           </div>
@@ -715,10 +717,10 @@ export function OverviewDashboard() {
                   <div className='flex h-full flex-col gap-4'>
                     <div className='flex flex-col gap-1'>
                       <div className='text-muted-foreground text-xs font-medium tracking-wider uppercase'>
-                        {t('Recommended actions')}
+                        {t('Shortcuts')}
                       </div>
                       <h3 className='text-lg font-semibold tracking-tight'>
-                        {t('Keep the platform ready')}
+                        {t('Where things are')}
                       </h3>
                     </div>
                     <div className='grid gap-2'>
