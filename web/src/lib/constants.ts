@@ -21,7 +21,8 @@ For commercial licensing, please contact support@quantumnous.com
  */
 
 // System Configuration Defaults
-export const DEFAULT_SYSTEM_NAME = 'New API'
+// Fork: brand name shown until /api/status answers (matches index.html title)
+export const DEFAULT_SYSTEM_NAME = 'YesMaxxing'
 export const DEFAULT_LOGO = '/logo.png'
 
 // LocalStorage Keys

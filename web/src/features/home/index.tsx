@@ -23,13 +23,45 @@ import { PublicLayout } from '@/components/layout'
 import { Footer } from '@/components/layout/components/footer'
 import { RichContent } from '@/components/rich-content'
 import { useTheme } from '@/context/theme-provider'
+import { useExternalHome } from '@/hooks/use-external-home'
 import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
 
 import { CTA, Features, Hero, HowItWorks, Stats } from './components'
+import { ExternalHomeRedirect } from './components/external-home-redirect'
 import { useHomePageContent } from './hooks'
 
+/**
+ * Fork addition: when `HomePageContent` is an absolute http(s) URL the home
+ * page lives elsewhere, so `/` redirects there instead of embedding it in an
+ * iframe. Empty, HTML or Markdown content renders upstream's home page.
+ */
 export function Home() {
+  const externalHome = useExternalHome()
+
+  if (externalHome.status === 'external') {
+    return <ExternalHomeRedirect url={externalHome.url} />
+  }
+  if (externalHome.status === 'pending') {
+    // A cached URL means we are most likely leaving: stay neutral meanwhile.
+    if (externalHome.url) return <ExternalHomeRedirect url={null} />
+    return <HomeLoading />
+  }
+  return <DefaultHome />
+}
+
+function HomeLoading() {
+  const { t } = useTranslation()
+  return (
+    <PublicLayout showMainContainer={false}>
+      <main className='flex min-h-screen items-center justify-center'>
+        <div className='text-muted-foreground'>{t('Loading...')}</div>
+      </main>
+    </PublicLayout>
+  )
+}
+
+function DefaultHome() {
   const { i18n, t } = useTranslation()
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const { resolvedTheme } = useTheme()
@@ -59,13 +91,7 @@ export function Home() {
   }, [isUrl, syncIframePreferences])
 
   if (!isLoaded) {
-    return (
-      <PublicLayout showMainContainer={false}>
-        <main className='flex min-h-screen items-center justify-center'>
-          <div className='text-muted-foreground'>{t('Loading...')}</div>
-        </main>
-      </PublicLayout>
-    )
+    return <HomeLoading />
   }
 
   if (content) {

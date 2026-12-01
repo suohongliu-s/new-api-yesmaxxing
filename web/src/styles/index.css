@@ -26,6 +26,8 @@ For commercial licensing, please contact support@quantumnous.com
  * that activates it. Loaded globally so font-switching is instantaneous
  * with no FOUT once the variable is fetched. */
 @import '@fontsource-variable/lora';
+/* Fork: brand wordmark face, see --font-brand in theme.css. */
+@import '@fontsource-variable/outfit';
 
 @import './theme.css';
 @import './theme-presets.css';

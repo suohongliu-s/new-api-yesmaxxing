@@ -20,12 +20,13 @@ import i18next from 'i18next'
 import { useEffect, useState } from 'react'
 
 import { isHttpUrl } from '@/lib/content-format'
+import { HOME_PAGE_CONTENT_STORAGE_KEY } from '@/lib/external-home'
 import { handleServerError } from '@/lib/handle-server-error'
 
 import { getHomePageContent } from '../api'
 import type { HomePageContentResult } from '../types'
 
-const STORAGE_KEY = 'home_page_content'
+const STORAGE_KEY = HOME_PAGE_CONTENT_STORAGE_KEY
 
 /**
  * Hook to load and manage custom home page content

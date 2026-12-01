@@ -16,11 +16,17 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
+import { BrandHomeLink } from '@/components/layout/components/brand-home-link'
+import {
+  BRAND_HEADER_ROW_CLASS,
+  BrandWordmark,
+} from '@/components/layout/components/brand-wordmark'
+import { ProjectAttributionNotice } from '@/components/layout/components/project-attribution-notice'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
+import { cn } from '@/lib/utils'
 
 type AuthLayoutProps = {
   children: React.ReactNode
@@ -32,30 +38,31 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
   return (
     <div className='relative grid h-svh max-w-none'>
-      <Link
-        to='/'
-        className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
-      >
-        <div className='relative h-8 w-8'>
-          {loading ? (
-            <Skeleton className='absolute inset-0 rounded-full' />
-          ) : (
-            <img
-              src={logo}
-              alt={t('Logo')}
-              className='h-8 w-8 rounded-full object-cover'
+      <header className='absolute inset-x-0 top-0 z-10'>
+        <div className={cn('flex items-center', BRAND_HEADER_ROW_CLASS)}>
+          <BrandHomeLink className='min-w-0 rounded-lg transition-opacity hover:opacity-80'>
+            <BrandWordmark
+              loading={loading}
+              name={systemName}
+              logo={
+                loading ? (
+                  <Skeleton className='absolute inset-0 rounded-lg' />
+                ) : (
+                  <img
+                    src={logo}
+                    alt={t('Logo')}
+                    className='size-full object-contain'
+                  />
+                )
+              }
             />
-          )}
+          </BrandHomeLink>
         </div>
-        {loading ? (
-          <Skeleton className='h-6 w-24' />
-        ) : (
-          <h1 className='text-xl font-medium'>{systemName}</h1>
-        )}
-      </Link>
+      </header>
       <div className='container flex items-center pt-16 sm:pt-0'>
         <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
           {children}
+          <ProjectAttributionNotice className='pt-6 text-center' />
         </div>
       </div>
     </div>

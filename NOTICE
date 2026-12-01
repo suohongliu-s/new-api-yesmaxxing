@@ -24,6 +24,18 @@ https://github.com/QuantumNous/new-api
 Modified versions must not misrepresent the origin of the software and must
 mark their changes in accordance with AGPLv3 Section 7(c).
 
+==== Modifications ====
+
+This is a modified version of new-api v1.0.0-rc.51 (AGPLv3 Section 5(a)).
+Modified 2026-12-01. Only the web front end (web/) and this NOTICE changed:
+- When HomePageContent is an http(s) URL, the "/" route redirects to it and
+  brand/logo links point to it instead of embedding it in an iframe.
+- Default theme tokens use a coral palette; public header geometry and logo
+  rendering (uncropped, Outfit wordmark) follow the brand's own site.
+- Default title, description, favicon, logo and fallback system name changed.
+- The attribution notice and project link above are also shown on the
+  sign-in / sign-up pages and in the console sidebar.
+
 ==== Third-Party Notices ====
 
 This product includes third-party open source software. Copyright notices and
