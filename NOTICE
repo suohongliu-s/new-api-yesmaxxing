@@ -27,7 +27,8 @@ mark their changes in accordance with AGPLv3 Section 7(c).
 ==== Modifications ====
 
 This is a modified version of new-api v1.0.0-rc.51 (AGPLv3 Section 5(a)).
-Modified 2026-12-01. Only the web front end (web/) and this NOTICE changed:
+Modified 2026-12-01. Only the web front end (web/), this NOTICE and one
+added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
 - When HomePageContent is an http(s) URL, the "/" route redirects to it and
   brand/logo links point to it instead of embedding it in an iframe.
 - Default theme tokens use a coral palette; public header geometry and logo
