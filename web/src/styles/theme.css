@@ -96,9 +96,50 @@ For commercial licensing, please contact support@quantumnous.com
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Fork: components that hard-code Tailwind's blue / sky / indigo (info notes,
+ * refund rows, status dots, code tokens) render in warm stone instead, so no
+ * upstream blue remains as an accent. Values are Tailwind's stone scale. */
+@theme {
+  --color-blue-50: oklch(98.5% 0.001 106.423);
+  --color-blue-100: oklch(97% 0.001 106.424);
+  --color-blue-200: oklch(92.3% 0.003 48.717);
+  --color-blue-300: oklch(86.9% 0.005 56.366);
+  --color-blue-400: oklch(70.9% 0.01 56.259);
+  --color-blue-500: oklch(55.3% 0.013 58.071);
+  --color-blue-600: oklch(44.4% 0.011 73.639);
+  --color-blue-700: oklch(37.4% 0.01 67.558);
+  --color-blue-800: oklch(26.8% 0.007 34.298);
+  --color-blue-900: oklch(21.6% 0.006 56.043);
+  --color-blue-950: oklch(14.7% 0.004 49.25);
+  --color-sky-50: oklch(98.5% 0.001 106.423);
+  --color-sky-100: oklch(97% 0.001 106.424);
+  --color-sky-200: oklch(92.3% 0.003 48.717);
+  --color-sky-300: oklch(86.9% 0.005 56.366);
+  --color-sky-400: oklch(70.9% 0.01 56.259);
+  --color-sky-500: oklch(55.3% 0.013 58.071);
+  --color-sky-600: oklch(44.4% 0.011 73.639);
+  --color-sky-700: oklch(37.4% 0.01 67.558);
+  --color-sky-800: oklch(26.8% 0.007 34.298);
+  --color-sky-900: oklch(21.6% 0.006 56.043);
+  --color-sky-950: oklch(14.7% 0.004 49.25);
+  --color-indigo-50: oklch(98.5% 0.001 106.423);
+  --color-indigo-100: oklch(97% 0.001 106.424);
+  --color-indigo-200: oklch(92.3% 0.003 48.717);
+  --color-indigo-300: oklch(86.9% 0.005 56.366);
+  --color-indigo-400: oklch(70.9% 0.01 56.259);
+  --color-indigo-500: oklch(55.3% 0.013 58.071);
+  --color-indigo-600: oklch(44.4% 0.011 73.639);
+  --color-indigo-700: oklch(37.4% 0.01 67.558);
+  --color-indigo-800: oklch(26.8% 0.007 34.298);
+  --color-indigo-900: oklch(21.6% 0.006 56.043);
+  --color-indigo-950: oklch(14.7% 0.004 49.25);
+}
+
 :root {
   --radius: 1rem;
-  --app-header-height: 3rem;
+  /* Fork: console top bar matches the marketing site header (64px, 80px
+   * from `md`, see the media query below). */
+  --app-header-height: 64px;
   /* Static build-channel fallback consumed when JS hasn't booted yet. */
   --app-rev: '2k6e8r7p';
   /* Auto starts with the browser font, including before JS applies the
@@ -123,13 +164,15 @@ For commercial licensing, please contact support@quantumnous.com
   --muted-foreground: #6b6b70;
   --accent: color-mix(in oklch, var(--primary) 12%, var(--background));
   --accent-foreground: #141416;
-  --destructive: oklch(0.577 0.245 27.325);
+  /* Fork: deeper red so destructive stays distinct from the coral primary. */
+  --destructive: #c81e1e;
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.596 0.145 163.225);
   --success-foreground: oklch(0.985 0 0);
   --warning: oklch(0.681 0.162 75.834);
   --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.588 0.158 241.966);
+  /* Fork: info is a warm graphite instead of blue. */
+  --info: #6b6660;
   --info-foreground: oklch(0.985 0 0);
   --neutral: oklch(0.708 0 0);
   --neutral-foreground: oklch(0.145 0 0);
@@ -138,14 +181,16 @@ For commercial licensing, please contact support@quantumnous.com
   --ring: #b92b25;
   /* Fork: text colour for `text-primary` in light mode, see the end of file. */
   --primary-ink: #b92b25;
-  --chart-1: oklch(0.72 0.18 250);
-  --chart-2: oklch(0.65 0.15 200);
-  --chart-3: oklch(0.7 0.12 280);
-  --chart-4: oklch(0.68 0.19 325);
-  --chart-5: oklch(0.68 0.16 155);
-  --overview-accent-1: oklch(0.72 0.18 250);
-  --overview-accent-2: oklch(0.65 0.15 200);
-  --overview-accent-3: oklch(0.7 0.12 280);
+  /* Fork: brand chart palette (coral, warm grey, amber, coral deep, muted
+   * teal); canvas charts use the same order from lib/brand-chart-palette.ts. */
+  --chart-1: #ff574f;
+  --chart-2: #8a847d;
+  --chart-3: #e0a030;
+  --chart-4: #d63a32;
+  --chart-5: #3f8f86;
+  --overview-accent-1: var(--chart-1);
+  --overview-accent-2: var(--chart-2);
+  --overview-accent-3: var(--chart-3);
   --sidebar: color-mix(in oklch, var(--foreground) 0.5%, var(--background));
   --sidebar-foreground: #141416;
   --sidebar-primary: #ff574f;
@@ -207,24 +252,24 @@ For commercial licensing, please contact support@quantumnous.com
   --muted-foreground: oklch(0.78 0 0);
   --accent: color-mix(in oklch, var(--primary) 20%, var(--background));
   --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: #e5484d;
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.696 0.17 162.48);
   --success-foreground: oklch(0.145 0 0);
   --warning: oklch(0.769 0.188 70.08);
   --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.613 0.14 239.919);
+  --info: #b8b1a9;
   --info-foreground: oklch(0.145 0 0);
   --neutral: oklch(0.76 0 0);
   --neutral-foreground: oklch(0.155 0 0);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 17%);
   --ring: #ff7a72;
-  --chart-1: oklch(0.76 0.14 250);
-  --chart-2: oklch(0.76 0.13 200);
-  --chart-3: oklch(0.76 0.13 285);
-  --chart-4: oklch(0.75 0.16 325);
-  --chart-5: oklch(0.76 0.14 155);
+  --chart-1: #ff6b63;
+  --chart-2: #b8b1a9;
+  --chart-3: #f0b44c;
+  --chart-4: #ff8a80;
+  --chart-5: #5fb3a8;
   --sidebar: oklch(0.225 0 0);
   --sidebar-foreground: oklch(0.95 0 0);
   --sidebar-primary: #ff574f;
@@ -265,4 +310,10 @@ For commercial licensing, please contact support@quantumnous.com
  * colour presets and dark mode keep the upstream behaviour. */
 :root:not(.dark) body:not([data-theme-preset]) .text-primary {
   color: var(--primary-ink);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --app-header-height: 80px;
+  }
 }

@@ -19,6 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { useEffect, useRef, useState } from 'react'
 
 import { useTheme } from '@/context/theme-provider'
+import { applyBrandChartThemes } from '@/lib/brand-chart-palette'
 
 /**
  * Lazy-load VChart's `ThemeManager` and switch its theme to follow the
@@ -48,6 +49,7 @@ export function useChartTheme() {
       const ThemeManager = await themeManagerPromise
       if (cancelled) return
       themeRef.current = ThemeManager
+      applyBrandChartThemes(ThemeManager)
       ThemeManager.setCurrentTheme(resolvedTheme === 'dark' ? 'dark' : 'light')
       setThemeReady(true)
     }

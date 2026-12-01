@@ -98,7 +98,8 @@ const DEFAULT_FLOW_SANKEY_LABELS: FlowSankeyLabels = {
   share: 'Share',
 }
 
-const DEFAULT_FLOW_CHART_COLOR = '#1664FF'
+// Fork: brand coral instead of VChart blue.
+const DEFAULT_FLOW_CHART_COLOR = '#FF574F'
 
 // Fallback when the caller does not pass the theme's text color.
 const DEFAULT_FLOW_LABEL_COLOR = '#475569'

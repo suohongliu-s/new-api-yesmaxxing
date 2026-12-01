@@ -28,11 +28,25 @@ export const NEW_API_ATTRIBUTION_NOTICE =
   'Frontend design and development by New API contributors.'
 export const NEW_API_PROJECT_URL = 'https://github.com/QuantumNous/new-api'
 
+/**
+ * Source of this modified version (AGPLv3 section 13). Change it when the
+ * fork moves; an empty string hides the link.
+ */
+export const SOURCE_CODE_URL: string =
+  'https://github.com/suohongliu-s/new-api-yesmaxxing'
+
 type ProjectAttributionNoticeProps = {
   className?: string
+  /** Defaults to SOURCE_CODE_URL; pass '' to hide the link. */
+  sourceCodeUrl?: string
 }
 
+/**
+ * The notice sentence intact, with "New API" linking to the project, then a
+ * "Source code" link to this modified version.
+ */
 export function ProjectAttributionNotice(props: ProjectAttributionNoticeProps) {
+  const sourceCodeUrl = props.sourceCodeUrl ?? SOURCE_CODE_URL
   return (
     <p
       data-slot='project-attribution'
@@ -41,15 +55,31 @@ export function ProjectAttributionNotice(props: ProjectAttributionNoticeProps) {
         props.className
       )}
     >
-      {NEW_API_ATTRIBUTION_NOTICE}{' '}
-      <a
-        href={NEW_API_PROJECT_URL}
-        target='_blank'
-        rel='noopener noreferrer'
-        className='hover:text-foreground break-words underline underline-offset-2'
-      >
-        {NEW_API_PROJECT_URL}
-      </a>
+      <span data-slot='project-attribution-notice'>
+        Frontend design and development by{' '}
+        <a
+          href={NEW_API_PROJECT_URL}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='hover:text-foreground underline underline-offset-2'
+        >
+          New API
+        </a>{' '}
+        contributors.
+      </span>
+      {sourceCodeUrl ? (
+        <>
+          <span aria-hidden='true'> · </span>
+          <a
+            href={sourceCodeUrl}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='hover:text-foreground whitespace-nowrap underline underline-offset-2'
+          >
+            Source code
+          </a>
+        </>
+      ) : null}
     </p>
   )
 }

@@ -25,6 +25,10 @@ import {
 import { render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import {
+  ProjectAttributionNotice,
+  SOURCE_CODE_URL,
+} from '@/components/layout/components/project-attribution-notice'
 import { api } from '@/lib/api'
 import { useSystemConfigStore } from '@/stores/system-config-store'
 
@@ -77,15 +81,37 @@ it('shows the brand logo whole at 32px instead of cropping it into a circle', as
   expect(logo.parentElement).toHaveClass('size-[32px]')
 })
 
-it('shows the New API attribution notice and project link on the sign-in page', async () => {
+it('shows the attribution sentence intact with New API linking to the project', async () => {
   renderSignInLayout()
 
+  const link = await screen.findByRole('link', { name: 'New API' })
+  expect(link).toHaveAttribute('href', 'https://github.com/QuantumNous/new-api')
+  expect(link).toHaveAttribute('target', '_blank')
+  expect(link).toHaveClass('underline')
+  const sentence = link.closest('[data-slot=project-attribution-notice]')
+  expect(sentence).toHaveTextContent(
+    /^Frontend design and development by New API contributors\.$/
+  )
+  expect(sentence).toBeVisible()
+  expect(link.closest('p')).not.toHaveTextContent('https://')
+})
+
+it('offers the source code of this modified version next to the notice', async () => {
+  renderSignInLayout()
+
+  const source = await screen.findByRole('link', { name: 'Source code' })
+  expect(source).toHaveAttribute('href', SOURCE_CODE_URL)
+  expect(source).toHaveAttribute('target', '_blank')
+  expect(source.closest('p')).toHaveTextContent(
+    /^Frontend design and development by New API contributors\. · Source code$/
+  )
+})
+
+it('hides the source code link when no repository is configured', () => {
+  render(<ProjectAttributionNotice sourceCodeUrl='' />)
+
+  expect(screen.getByRole('link', { name: 'New API' })).toBeVisible()
   expect(
-    await screen.findByText(
-      /Frontend design and development by New API contributors\./
-    )
-  ).toBeVisible()
-  expect(
-    screen.getByRole('link', { name: 'https://github.com/QuantumNous/new-api' })
-  ).toHaveAttribute('href', 'https://github.com/QuantumNous/new-api')
+    screen.queryByRole('link', { name: 'Source code' })
+  ).not.toBeInTheDocument()
 })

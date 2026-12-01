@@ -19,9 +19,22 @@ For commercial licensing, please contact support@quantumnous.com
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { cn } from '@/lib/utils'
 
-type HeaderProps = React.HTMLAttributes<HTMLElement>
+import { APP_HEADER_ROW_CLASS } from './brand-wordmark'
 
-export function Header({ className, children, ...props }: HeaderProps) {
+type HeaderProps = React.HTMLAttributes<HTMLElement> & {
+  /**
+   * Fork: align the row with the marketing site's header and leave the
+   * sidebar trigger to the children (the app header puts it after the brand).
+   */
+  brandAligned?: boolean
+}
+
+export function Header({
+  className,
+  children,
+  brandAligned,
+  ...props
+}: HeaderProps) {
   return (
     <header
       className={cn(
@@ -30,8 +43,13 @@ export function Header({ className, children, ...props }: HeaderProps) {
       )}
       {...props}
     >
-      <div className='flex h-full items-center gap-1.5 px-2 sm:gap-2 sm:px-3'>
-        <SidebarTrigger variant='ghost' className='size-8' />
+      <div
+        className={cn(
+          'flex h-full items-center gap-1.5 sm:gap-2',
+          brandAligned ? APP_HEADER_ROW_CLASS : 'px-2 sm:px-3'
+        )}
+      >
+        {!brandAligned && <SidebarTrigger variant='ghost' className='size-8' />}
         {children}
       </div>
     </header>

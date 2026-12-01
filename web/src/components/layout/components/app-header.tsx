@@ -21,6 +21,7 @@ import { LanguageSwitcher } from '@/components/language-switcher'
 import { NotificationPopover } from '@/components/notification-popover'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
+import { SidebarTrigger } from '@/components/ui/sidebar'
 import { SystemUpdateAction } from '@/features/system-update/system-update-action'
 import { useNotifications } from '@/hooks/use-notifications'
 import { useTopNavLinks } from '@/hooks/use-top-nav-links'
@@ -112,9 +113,11 @@ export function AppHeader({
   const notifications = useNotifications()
 
   return (
-    <Header>
+    <Header brandAligned>
       <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1'>
         <SystemBrand variant='inline' />
+        {/* Fork: trigger sits after the brand so the logo keeps the site's position. */}
+        <SidebarTrigger variant='ghost' className='ms-1 size-8 shrink-0' />
         <SystemUpdateAction presentation='version' />
       </div>
 

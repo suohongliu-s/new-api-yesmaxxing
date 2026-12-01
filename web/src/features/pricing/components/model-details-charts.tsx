@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next'
 
 import { useThemeCustomization } from '@/context/theme-customization-provider'
 import { getSuccessRateColor } from '@/features/performance-metrics/lib/format'
+import { BRAND_CHART_PALETTE } from '@/lib/brand-chart-palette'
 import { useThemeRadiusPx } from '@/lib/theme-radius'
 import { useChartTheme } from '@/lib/use-chart-theme'
 import { cn } from '@/lib/utils'
@@ -347,7 +348,7 @@ export function ThroughputBarChart(props: {
       yField: 'group',
       bar: {
         style: {
-          fill: '#6366f1',
+          fill: BRAND_CHART_PALETTE[0], // Fork: was indigo #6366f1
           ...(barRadius == null ? {} : { cornerRadius: barRadius }),
         },
       },

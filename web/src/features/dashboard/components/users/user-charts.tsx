@@ -40,6 +40,7 @@ import type {
   ProcessedUserChartData,
   UserChartsFilters,
 } from '@/features/dashboard/types'
+import { applyBrandChartThemes } from '@/lib/brand-chart-palette'
 import { requireServerSuccess } from '@/lib/server-error-message'
 import { getRollingDateRange, type TimeGranularity } from '@/lib/time'
 import { VCHART_OPTION } from '@/lib/vchart'
@@ -131,6 +132,7 @@ export function UserCharts(props: UserChartsProps) {
       }
       const ThemeManager = await themeManagerPromise
       themeManagerRef.current = ThemeManager
+      applyBrandChartThemes(ThemeManager)
       ThemeManager.setCurrentTheme(resolvedTheme === 'dark' ? 'dark' : 'light')
       setThemeReady(true)
     }

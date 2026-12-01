@@ -33,6 +33,7 @@ import type {
   ModelAnalyticsChartTab,
   QuotaDataItem,
 } from '@/features/dashboard/types'
+import { applyBrandChartThemes } from '@/lib/brand-chart-palette'
 import { useThemeRadiusPx } from '@/lib/theme-radius'
 import type { TimeGranularity } from '@/lib/time'
 import { VCHART_OPTION } from '@/lib/vchart'
@@ -89,6 +90,7 @@ export function ModelCharts(props: ModelChartsProps) {
 
       const ThemeManager = await themeManagerPromise
       themeManagerRef.current = ThemeManager
+      applyBrandChartThemes(ThemeManager)
       ThemeManager.setCurrentTheme(resolvedTheme === 'dark' ? 'dark' : 'light')
       setThemeReady(true)
     }

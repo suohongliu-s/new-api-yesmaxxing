@@ -31,11 +31,14 @@ Modified 2026-12-01. Only the web front end (web/), this NOTICE and one
 added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
 - When HomePageContent is an http(s) URL, the "/" route redirects to it and
   brand/logo links point to it instead of embedding it in an iframe.
-- Default theme tokens use a coral palette; public header geometry and logo
+- Default theme tokens use a coral palette (also for charts, info states and
+  hard-coded blue utilities); public and console header geometry and logo
   rendering (uncropped, Outfit wordmark) follow the brand's own site.
 - Default title, description, favicon, logo and fallback system name changed.
-- The attribution notice and project link above are also shown on the
-  sign-in / sign-up pages and in the console sidebar.
+- The attribution notice above, with "New API" linking to the project, is
+  also shown on the sign-in / sign-up pages and in the console sidebar,
+  followed by a "Source code" link to this modified version (AGPLv3
+  Section 13; SOURCE_CODE_URL in project-attribution-notice.tsx).
 
 ==== Third-Party Notices ====
 

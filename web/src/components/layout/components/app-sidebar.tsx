@@ -77,8 +77,8 @@ export function AppSidebar() {
         </AnimatePresence>
       </SidebarContent>
 
-      <SidebarFooter className='px-4 pb-3 group-data-[collapsible=icon]:hidden'>
-        <ProjectAttributionNotice className='text-[11px]' />
+      <SidebarFooter className='px-2 pb-3 group-data-[collapsible=icon]:hidden'>
+        <ProjectAttributionNotice className='text-[10.5px]' />
       </SidebarFooter>
 
       <SidebarRail />

@@ -29,6 +29,7 @@ import { DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 import { BrandHomeLink } from './brand-home-link'
+import { BrandWordmark } from './brand-wordmark'
 
 type SystemBrandProps = {
   defaultName?: string
@@ -59,21 +60,24 @@ export function SystemBrand(props: SystemBrandProps) {
 
   if (variant === 'inline') {
     return (
+      // Fork: same wordmark and geometry as the public header / marketing site.
       <BrandHomeLink
         aria-label={t('Go to home')}
         className={cn(
-          'text-foreground inline-flex h-7 min-w-0 items-center gap-1.5 rounded-md px-1.5 text-sm font-medium transition-colors outline-none select-none',
-          'hover:bg-accent focus-visible:ring-ring/40 focus-visible:ring-2'
+          'min-w-0 rounded-lg outline-none select-none',
+          'focus-visible:ring-ring/40 focus-visible:ring-2'
         )}
       >
-        <div className='flex size-5 shrink-0 items-center justify-center'>
-          <img
-            src={logo}
-            alt={t('Logo')}
-            className='size-full object-contain'
-          />
-        </div>
-        <span className='max-w-[12rem] truncate'>{name}</span>
+        <BrandWordmark
+          name={name}
+          logo={
+            <img
+              src={logo}
+              alt={t('Logo')}
+              className='size-full object-contain'
+            />
+          }
+        />
       </BrandHomeLink>
     )
   }

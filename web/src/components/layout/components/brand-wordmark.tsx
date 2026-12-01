@@ -29,6 +29,17 @@ import { cn } from '@/lib/utils'
 export const BRAND_HEADER_ROW_CLASS =
   'mx-auto h-[64px] max-w-[1320px] px-[16px] sm:px-[24px] md:h-[80px] lg:px-[40px]'
 
+/*
+ * Console (sidebar layout) top bar. Its height comes from
+ * `--app-header-height` (theme.css: 64px, 80px from `md`). The left padding
+ * puts the wordmark where the marketing site puts it: 16/24/40px, plus the
+ * site's centring offset once the viewport passes its 1320px max width,
+ * capped at 40px so wide screens keep a left-aligned app shell (identical up
+ * to 1400px). Percentages resolve against the full-width header.
+ */
+export const APP_HEADER_ROW_CLASS =
+  'pr-[12px] pl-[16px] sm:pr-[24px] sm:pl-[24px] lg:pr-[40px] lg:pl-[calc(40px_+_min(40px,_max(0px,_(100%_-_1320px)_/_2)))]'
+
 type BrandWordmarkProps = {
   logo: ReactNode
   name: ReactNode
