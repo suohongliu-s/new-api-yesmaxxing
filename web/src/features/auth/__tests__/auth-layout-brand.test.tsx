@@ -46,13 +46,13 @@ afterEach(() => {
   localStorage.clear()
 })
 
-function renderSignInLayout() {
+function renderSignInLayout(showAttribution = true) {
   const root = createRootRoute()
   const signIn = createRoute({
     getParentRoute: () => root,
     path: '/sign-in',
     component: () => (
-      <AuthLayout>
+      <AuthLayout showAttribution={showAttribution}>
         <h2>Sign in</h2>
       </AuthLayout>
     ),
@@ -113,5 +113,14 @@ it('hides the source code link when no repository is configured', () => {
   expect(screen.getByRole('link', { name: 'New API' })).toBeVisible()
   expect(
     screen.queryByRole('link', { name: 'Source code' })
+  ).not.toBeInTheDocument()
+})
+
+it('leaves the attribution off auth screens that do not ask for it', async () => {
+  renderSignInLayout(false)
+
+  expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeVisible()
+  expect(
+    screen.queryByRole('link', { name: 'New API' })
   ).not.toBeInTheDocument()
 })

@@ -30,9 +30,11 @@ import { cn } from '@/lib/utils'
 
 type AuthLayoutProps = {
   children: React.ReactNode
+  /** Fork: show the New API attribution footer line (sign-in, sign-up, forgot password). */
+  showAttribution?: boolean
 }
 
-export function AuthLayout({ children }: AuthLayoutProps) {
+export function AuthLayout({ children, showAttribution }: AuthLayoutProps) {
   const { t } = useTranslation()
   const { systemName, logo, loading } = useSystemConfig()
 
@@ -62,7 +64,9 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       <div className='container flex items-center pt-16 sm:pt-0'>
         <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
           {children}
-          <ProjectAttributionNotice className='pt-6 text-center' />
+          {showAttribution && (
+            <ProjectAttributionNotice className='pt-6 text-center' />
+          )}
         </div>
       </div>
     </div>

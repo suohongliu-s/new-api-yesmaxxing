@@ -36,9 +36,9 @@ added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
   rendering (uncropped, Outfit wordmark) follow the brand's own site.
 - Default title, description, favicon, logo and fallback system name changed.
 - The attribution notice above, with "New API" linking to the project, is
-  also shown on the sign-in / sign-up pages and in the console sidebar,
-  followed by a "Source code" link to this modified version (AGPLv3
-  Section 13; SOURCE_CODE_URL in project-attribution-notice.tsx).
+  also shown as a footer line on the sign-in, sign-up, forgot-password and
+  About pages, followed by a "Source code" link to this modified version
+  (AGPLv3 Section 13; SOURCE_CODE_URL in project-attribution-notice.tsx).
 
 ==== Third-Party Notices ====
 

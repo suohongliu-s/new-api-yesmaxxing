@@ -21,6 +21,7 @@ import { Construction } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { PublicLayout } from '@/components/layout'
+import { ProjectAttributionNotice } from '@/components/layout/components/project-attribution-notice'
 import { RichContent } from '@/components/rich-content'
 import { Skeleton } from '@/components/ui/skeleton'
 import { isHttpUrl, isLikelyHtml } from '@/lib/content-format'
@@ -155,6 +156,7 @@ export function About() {
           title={t('About')}
           sandbox='allow-forms allow-popups allow-popups-to-escape-sandbox allow-scripts'
         />
+        <AboutAttributionFooter />
       </PublicLayout>
     )
   }
@@ -168,6 +170,7 @@ export function About() {
           content={rawContent}
           className='prose-neutral dark:prose-invert max-w-none'
         />
+        <AboutAttributionFooter />
       </PublicLayout>
     )
   }
@@ -181,6 +184,16 @@ export function About() {
           className='prose-neutral dark:prose-invert max-w-none'
         />
       </div>
+      <AboutAttributionFooter />
     </PublicLayout>
+  )
+}
+
+/** Fork: the attribution footer line under admin-provided About content. */
+function AboutAttributionFooter() {
+  return (
+    <footer className='mx-auto max-w-6xl px-4 pt-2 pb-10'>
+      <ProjectAttributionNotice className='text-center' />
+    </footer>
   )
 }
