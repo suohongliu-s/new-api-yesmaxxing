@@ -43,6 +43,10 @@ added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
   request uses the Messages format with a preferred Claude model (Chat
   Completions for other models); it lists base URL, key and model, and adds a
   Docs shortcut when a docs link is configured.
+- Modified 2026-12-02: while a user is signed in, the console front end keeps
+  a marker cookie (console_signed_in=1, no identity or credential) on the
+  parent domain so that a site there can link to the console; it is cleared
+  on sign-out (web/src/lib/signed-in-marker.ts).
 
 ==== Third-Party Notices ====
 

@@ -20,6 +20,7 @@ import { create } from 'zustand'
 
 import type { LoginChallenge } from '@/features/auth/secure-verification/types'
 import type { AdminCapabilities } from '@/lib/admin-permissions'
+import { clearSignedIn, markSignedIn } from '@/lib/signed-in-marker'
 
 export type UserPermissions = {
   sidebar_settings?: boolean
@@ -109,7 +110,11 @@ export const useAuthStore = create<AuthState>()((set) => ({
     session: null,
     pendingLoginVerification: null,
     bootstrapState: 'idle',
-    setBundle: (bundle) =>
+    // The signed-in marker cookie follows the store: a bundle or a user means
+    // signed in; a reset to a settled state means signed out. reset('idle') is
+    // only used mid-refresh, before the outcome is known, so it leaves the
+    // marker alone.
+    setBundle: (bundle) => {
       set((state) => ({
         ...state,
         auth: {
@@ -121,8 +126,10 @@ export const useAuthStore = create<AuthState>()((set) => ({
           pendingLoginVerification: null,
           bootstrapState: 'complete',
         },
-      })),
-    setUser: (user) =>
+      }))
+      markSignedIn()
+    },
+    setUser: (user) => {
       set((state) => ({
         ...state,
         auth: {
@@ -133,7 +140,10 @@ export const useAuthStore = create<AuthState>()((set) => ({
               ? state.auth.pendingLoginVerification
               : null,
         },
-      })),
+      }))
+      if (user) markSignedIn()
+      else clearSignedIn()
+    },
     setPendingLoginVerification: (pendingLoginVerification) =>
       set((state) => ({
         ...state,
@@ -144,7 +154,7 @@ export const useAuthStore = create<AuthState>()((set) => ({
         ...state,
         auth: { ...state.auth, bootstrapState },
       })),
-    reset: (bootstrapState = 'complete') =>
+    reset: (bootstrapState = 'complete') => {
       set((state) => ({
         ...state,
         auth: {
@@ -156,6 +166,8 @@ export const useAuthStore = create<AuthState>()((set) => ({
           pendingLoginVerification: null,
           bootstrapState,
         },
-      })),
+      }))
+      if (bootstrapState !== 'idle') clearSignedIn()
+    },
   },
 }))
