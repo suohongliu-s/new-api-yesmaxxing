@@ -17,7 +17,9 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
 
+import { vendorDisplayName } from '@/features/pricing/lib/vendor-label'
 import { cn } from '@/lib/utils'
 
 type EntityLinkBaseProps = {
@@ -67,6 +69,7 @@ type VendorLinkProps = EntityLinkBaseProps & {
  * wraps.
  */
 export function VendorLink(props: VendorLinkProps) {
+  const { t } = useTranslation()
   return (
     <Link
       to='/pricing'
@@ -76,7 +79,8 @@ export function VendorLink(props: VendorLinkProps) {
         props.className
       )}
     >
-      {props.children ?? props.vendor}
+      {/* Fork: the vendor name follows the interface language. */}
+      {props.children ?? vendorDisplayName(props.vendor, t)}
     </Link>
   )
 }

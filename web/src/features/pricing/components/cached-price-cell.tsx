@@ -78,11 +78,8 @@ export function CachedPriceCell(props: {
 
   if (dynamicSummary) {
     if (dynamicSummary.isSpecialExpression) {
-      return (
-        <span className='text-muted-foreground/50 text-xs'>
-          {t('Special billing expression')}
-        </span>
-      )
+      // Fork: no formula wording in the public table.
+      return <span className='text-muted-foreground/30 text-xs'>—</span>
     }
 
     const cacheEntries = dynamicSummary.entries.filter(

@@ -41,6 +41,7 @@ import { isTokenBasedModel } from '../lib/model-helpers'
 import { withBasePricing } from '../lib/plugin-pricing'
 import { formatPrice, formatRequestPrice } from '../lib/price'
 import { taskPriceLabel, taskUsageUnitLabel } from '../lib/task-price-display'
+import { vendorDisplayName } from '../lib/vendor-label'
 import type { PricingModel, PriceType, TokenUnit } from '../types'
 import { ModelBillingModeBadge } from './model-billing-mode-badge'
 import { ModelPerfBadge, type ModelPerfBadgeData } from './model-perf-badge'
@@ -115,15 +116,11 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
       (entry) => entry.field === 'cacheReadPrice' && entry.unit === 'token'
     )
     if (dynamicSummary.isSpecialExpression) {
+      // Fork: customers see a neutral line; the formula is on the details page.
       priceSummary = (
-        <div className='col-span-full min-w-0'>
-          <span className='text-warning'>
-            {t('Special billing expression')}
-          </span>
-          <code className='text-muted-foreground mt-1 line-clamp-2 block font-mono text-xs break-all'>
-            {dynamicSummary.rawExpression}
-          </code>
-        </div>
+        <span className='text-muted-foreground col-span-full'>
+          {t('Usage-based pricing')}
+        </span>
       )
     } else if (
       dynamicSummary.primaryEntries.length > 0 ||
@@ -292,9 +289,9 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
           {props.model.vendor_name && (
             <p
               className='text-muted-foreground mt-1 truncate text-xs'
-              title={props.model.vendor_name}
+              title={vendorDisplayName(props.model.vendor_name, t)}
             >
-              {props.model.vendor_name}
+              {vendorDisplayName(props.model.vendor_name, t)}
             </p>
           )}
         </div>

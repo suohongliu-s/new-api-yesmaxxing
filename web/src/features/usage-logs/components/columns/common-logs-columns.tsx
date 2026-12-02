@@ -45,7 +45,12 @@ import {
   getTaskUsagePriceUnitLabelKey,
 } from '@/features/pricing/lib/dynamic-price'
 import { pluginUsageSchema } from '@/features/pricing/lib/plugin-pricing'
-import { taskUsageUnitLabel } from '@/features/pricing/lib/task-price-display'
+import { normalizeBillingExpression } from '@/features/pricing/lib/readable-pricing'
+import { getTaskPricingDisplayTiers } from '@/features/pricing/lib/task-matrix-display'
+import {
+  taskPriceLabel,
+  taskUsageUnitLabel,
+} from '@/features/pricing/lib/task-price-display'
 import type { BillingUsageSchema } from '@/features/pricing/types'
 import { getUserAvatarFallback, getUserAvatarStyle } from '@/lib/avatar'
 import { formatBillingCurrencyFromUSD } from '@/lib/currency'
@@ -182,24 +187,34 @@ function buildTypeDetailSegments(
   }
   const isTieredExpr = other.billing_mode === 'tiered_expr'
   const tieredSummary = getTieredBillingSummary(other)
-  if (isTieredExpr && other.is_task) {
-    const tiers = parseTaskTiersFromExpr(
-      decodeBillingExprB64(other.expr_b64),
-      usageSchema,
-      true
-    )
-    const tier = tiers.find(
-      (entry) =>
-        Boolean(other.matched_tier) &&
-        normalizeTierLabel(entry.label) ===
-          normalizeTierLabel(other.matched_tier)
-    )
+  // Fork: the plain equivalent of the billed expression, for display only. A
+  // synthesized usage schema (e.g. characters) is shown like a task price.
+  const readable = isTieredExpr
+    ? normalizeBillingExpression(
+        decodeBillingExprB64(other.expr_b64),
+        other.is_task ? usageSchema : undefined
+      )
+    : null
+  const displaySchema = readable?.schema ?? usageSchema
+  if (isTieredExpr && (other.is_task || readable?.info.synthetic)) {
+    const displayExpr = readable?.expr ?? decodeBillingExprB64(other.expr_b64)
+    const matches = (entry: { label: string }) =>
+      Boolean(other.matched_tier) &&
+      normalizeTierLabel(entry.label) === normalizeTierLabel(other.matched_tier)
+    const tier =
+      parseTaskTiersFromExpr(displayExpr, displaySchema, true).find(matches) ??
+      (readable
+        ? getTaskPricingDisplayTiers(displayExpr, displaySchema).find(matches)
+        : undefined)
     if (tier) {
       const prices = Object.entries(tier.unitPrices).map(([field, price]) => {
-        const definition = usageSchema?.[field]
+        const definition = displaySchema?.[field]
         const unitKey = getTaskUsagePriceUnitLabelKey(definition?.unit)
         const unitLabel = taskUsageUnitLabel(definition, language, t(unitKey))
-        return `${field} ${formatTaskUsageUnitPrice(price, { tokenUnit: 'M' })}/${unitLabel}`
+        const name = readable?.info.synthetic
+          ? taskPriceLabel(definition?.description, field, language)
+          : field
+        return `${name} ${formatTaskUsageUnitPrice(price, { tokenUnit: 'M' })}/${unitLabel}`
       })
       if (tier.constant > 0) {
         prices.push(

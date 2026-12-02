@@ -21,6 +21,7 @@ import { PieChart } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { vendorDisplayName } from '@/features/pricing/lib/vendor-label'
 import { useChartTheme } from '@/lib/use-chart-theme'
 import { VCHART_OPTION } from '@/lib/vchart'
 
@@ -170,7 +171,7 @@ export function MarketShareSection(props: MarketShareSectionProps) {
           content: [
             {
               key: (datum: Record<string, unknown>) =>
-                String(datum?.vendor ?? ''),
+                vendorDisplayName(String(datum?.vendor ?? ''), t),
               value: (datum: Record<string, unknown>) =>
                 `${(Number(datum?.share) * 100).toFixed(1)}% · ${formatTokens(Number(datum?.tokens) || 0)}`,
             },
@@ -184,7 +185,7 @@ export function MarketShareSection(props: MarketShareSectionProps) {
           content: [
             {
               key: (datum: Record<string, unknown>) =>
-                String(datum?.vendor ?? ''),
+                vendorDisplayName(String(datum?.vendor ?? ''), t),
               value: (datum: Record<string, unknown>) =>
                 Number(datum?.share) || 0,
             },
@@ -204,7 +205,7 @@ export function MarketShareSection(props: MarketShareSectionProps) {
       },
       animationAppear: { duration: 500 },
     }
-  }, [chartGridColor, chartTextColor, colourMap, orderedPoints])
+  }, [chartGridColor, chartTextColor, colourMap, orderedPoints, t])
 
   const visible = props.rows.slice(0, MAX_VENDORS_IN_LIST)
   const half = Math.ceil(visible.length / 2)
@@ -292,9 +293,7 @@ function VendorList(props: {
           <VendorLink
             vendor={vendor.vendor}
             className='text-foreground min-w-0 flex-1 truncate text-sm font-medium'
-          >
-            {vendor.vendor}
-          </VendorLink>
+          />
           <div className='shrink-0 text-right'>
             <div className='text-foreground font-mono text-sm font-semibold tabular-nums'>
               {formatTokens(vendor.total_tokens)}

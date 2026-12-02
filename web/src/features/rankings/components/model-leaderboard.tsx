@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { useTranslation } from 'react-i18next'
 
+import { vendorDisplayName } from '@/features/pricing/lib/vendor-label'
 import { getLobeIcon } from '@/lib/lobe-icon'
 
 import { formatTokens } from '../lib/format'
@@ -105,7 +106,7 @@ function ModelList(props: {
             >
               by{' '}
               <VendorLink vendor={row.vendor}>
-                {row.vendor.toLowerCase()}
+                {vendorDisplayName(row.vendor, t).toLowerCase()}
               </VendorLink>
             </p>
           </div>

@@ -1,0 +1,1887 @@
+[
+  {
+    "shape": 1,
+    "model": {
+      "model_name": "shape-01-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"standard\", ceil((p * 3.6764706 + c * 18.382353 + cr * 0.36764706 + cc * 4.59558825 + cc1h * 7.3529412) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 1,
+    "model": {
+      "model_name": "shape-01-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"standard\", ceil((p * 3.6764706 + c * 18.382353 + cr * 0.091911765 + cc * 4.59558825 + cc1h * 7.3529412) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 2,
+    "model": {
+      "model_name": "shape-02-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 100000 ? tier(\"standard\", ceil((p * 0.036764706 + c * 0.18382353 + cr * 0.0036764706 + cc * 0.0459558825 + cc1h * 0.073529412) / 2 - 0.00002) * 2) : (tier(\"long_context\", ceil((p * 0.18382353 + c * 0.91911765 + cr * 0.018382353 + cc * 0.2297794125 + cc1h * 0.36764706) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 3,
+    "model": {
+      "model_name": "shape-03-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"standard\", ceil((p * 0.1158088225 + c * 0.92647058 + cr * 0.01158088225) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 3,
+    "model": {
+      "model_name": "shape-03-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"standard\", ceil((p * 0.176 + c * 0.528 + cr * 0.0056) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 4,
+    "model": {
+      "model_name": "shape-04-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"request\", fixed(0.00075))"
+    }
+  },
+  {
+    "shape": 4,
+    "model": {
+      "model_name": "shape-04-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"image\", fixed(0.0272))"
+    }
+  },
+  {
+    "shape": 5,
+    "model": {
+      "model_name": "shape-05-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "weekday(\"Asia/Shanghai\") >= 1 && weekday(\"Asia/Shanghai\") <= 5 && ((hour(\"Asia/Shanghai\") >= 9 && hour(\"Asia/Shanghai\") < 12) || (hour(\"Asia/Shanghai\") >= 14 && hour(\"Asia/Shanghai\") < 18)) ? tier(\"peak\", p * 0.3 + cr * 0.006 + c * 1.2) : tier(\"off_peak\", p * 0.15 + cr * 0.003 + c * 0.6)"
+    }
+  },
+  {
+    "shape": 5,
+    "model": {
+      "model_name": "shape-05-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "weekday(\"Asia/Shanghai\") >= 1 && weekday(\"Asia/Shanghai\") <= 5 && ((hour(\"Asia/Shanghai\") >= 9 && hour(\"Asia/Shanghai\") < 12) || (hour(\"Asia/Shanghai\") >= 14 && hour(\"Asia/Shanghai\") < 18)) ? tier(\"peak\", p * 1.32 + cr * 0.044 + c * 3.96) : tier(\"off_peak\", p * 0.66 + cr * 0.022 + c * 1.98)"
+    }
+  },
+  {
+    "shape": 6,
+    "model": {
+      "model_name": "shape-06-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "let w = (now().Unix() + 374400) % 604800; ((w >= 28500 && w < 79500) || (w >= 114900 && w < 165900) || (w >= 201300 && w < 252300) || (w >= 287700 && w < 338700) || (w >= 374100 && w < 425100) || (w >= 460500 && w < 511500) || (w >= 546900 && w < 597900)) ? (tier(\"standard\", ceil((p * 0.318 + c * 0.954 + cr * 0.0315) / 2 - 0.00002) * 2)) : (tier(\"standard_off_peak\", ceil((p * 0.159 + c * 0.477 + cr * 0.01575) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 6,
+    "model": {
+      "model_name": "shape-06-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "let w = (now().Unix() + 374400) % 604800; ((w >= 28500 && w < 79500) || (w >= 114900 && w < 165900) || (w >= 201300 && w < 252300) || (w >= 287700 && w < 338700) || (w >= 374100 && w < 425100) || (w >= 460500 && w < 511500) || (w >= 546900 && w < 597900)) ? (tier(\"standard\", ceil((p * 0.954 + c * 2.862 + cr * 0.09525) / 2 - 0.00002) * 2)) : (tier(\"standard_off_peak\", ceil((p * 0.477 + c * 1.431 + cr * 0.047625) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 7,
+    "model": {
+      "model_name": "shape-07-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "let w = (now().Unix() + 374400) % 604800; ((w >= 118500 && w < 129900) || (w >= 136500 && w < 151500) || (w >= 204900 && w < 216300) || (w >= 222900 && w < 237900) || (w >= 291300 && w < 302700) || (w >= 309300 && w < 324300) || (w >= 377700 && w < 389100) || (w >= 395700 && w < 410700) || (w >= 464100 && w < 475500) || (w >= 482100 && w < 497100)) ? (tier(\"standard\", ceil((p * 0.117647058824 + c * 0.470588235294 + cr * 0.0023529411764) / 2 - 0.00002) * 2)) : (tier(\"standard_off_peak\", ceil((p * 0.0588235294118 + c * 0.235294117647 + cr * 0.0011764705882) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 7,
+    "model": {
+      "model_name": "shape-07-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "let w = (now().Unix() + 374400) % 604800; ((w >= 118500 && w < 129900) || (w >= 136500 && w < 151500) || (w >= 204900 && w < 216300) || (w >= 222900 && w < 237900) || (w >= 291300 && w < 302700) || (w >= 309300 && w < 324300) || (w >= 377700 && w < 389100) || (w >= 395700 && w < 410700) || (w >= 464100 && w < 475500) || (w >= 482100 && w < 497100)) ? (tier(\"standard\", ceil((p * 0.176470588236 + c * 0.705882352941 + cr * 0.0035294117646) / 2 - 0.00002) * 2)) : (tier(\"standard_off_peak\", ceil((p * 0.0882352941177 + c * 0.352941176471 + cr * 0.0017647058823) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 8,
+    "model": {
+      "model_name": "shape-08-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 32768 ? tier(\"standard\", ceil((p * 0.029412 + c * 0.294118 + cr * 0.005882) / 2 - 0.00002) * 2) : (len <= 131072 ? tier(\"long_context\", ceil((p * 0.058824 + c * 0.588236 + cr * 0.011764) / 2 - 0.00002) * 2) : (tier(\"long_context_2\", ceil((p * 0.117648 + c * 1.176472 + cr * 0.023528) / 2 - 0.00002) * 2)))"
+    }
+  },
+  {
+    "shape": 9,
+    "model": {
+      "model_name": "shape-09-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 32768 ? tier(\"standard\", ceil((p * 0.117647 + c * 0.294118 + cr * 0.023529) / 2 - 0.00002) * 2) : (tier(\"long_context\", ceil((p * 0.1764705 + c * 0.882354 + cr * 0.023529) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 9,
+    "model": {
+      "model_name": "shape-09-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", ceil((p * 0.013235294 + c * 0.079411764 + cr * 0.0013235294) / 2 - 0.00002) * 2) : (tier(\"long_context\", ceil((p * 0.026470588 + c * 0.119117646 + cr * 0.0026470588) / 2 - 0.00002) * 2))"
+    }
+  },
+  {
+    "shape": 10,
+    "model": {
+      "model_name": "shape-10-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "(u(\"resolution\") == \"1080p\") ? (u(\"video_input\") == \"video\" ? tier(\"1080p_with_video\", ceil((u(\"tokens\") * 3.6472 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"1080p\", ceil((u(\"tokens\") * 6 / 1000000) * 500000 - 0.00002) / 500000)) : u(\"video_input\") == \"video\" ? tier(\"480p_720p_with_video\", ceil((u(\"tokens\") * 3.2944 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"480p_720p\", ceil((u(\"tokens\") * 5.412 / 1000000) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "resolution": {
+          "enum": ["480p", "720p", "1080p"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "1080p": {
+              "en": "1080p",
+              "zh": "1080p"
+            },
+            "480p": {
+              "en": "480p",
+              "zh": "480p"
+            },
+            "720p": {
+              "en": "720p",
+              "zh": "720p"
+            }
+          }
+        },
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video token unit price",
+            "zh": "视频 Token 单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 11,
+    "model": {
+      "model_name": "shape-11-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "u(\"video_input\") == \"video\" ? tier(\"480p_720p_with_video\", ceil((u(\"tokens\") * 2.588 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"480p_720p\", ceil((u(\"tokens\") * 4.3528 / 1000000) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "resolution": {
+          "enum": ["480p", "720p"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "480p": {
+              "en": "480p",
+              "zh": "480p"
+            },
+            "720p": {
+              "en": "720p",
+              "zh": "720p"
+            }
+          }
+        },
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video token unit price",
+            "zh": "视频 Token 单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 11,
+    "model": {
+      "model_name": "shape-11-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "u(\"video_input\") == \"video\" ? tier(\"480p_720p_with_video\", ceil((u(\"tokens\") * 1.6472 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"480p_720p\", ceil((u(\"tokens\") * 2.7056 / 1000000) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "resolution": {
+          "enum": ["480p", "720p"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "480p": {
+              "en": "480p",
+              "zh": "480p"
+            },
+            "720p": {
+              "en": "720p",
+              "zh": "720p"
+            }
+          }
+        },
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video token unit price",
+            "zh": "视频 Token 单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 12,
+    "model": {
+      "model_name": "shape-12-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "(u(\"resolution\") == \"1080p\") ? (u(\"video_input\") == \"video\" ? tier(\"1080p_with_video\", ceil((u(\"tokens\") * 5.412 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"1080p\", ceil((u(\"tokens\") * 9.0592 / 1000000) * 500000 - 0.00002) / 500000)) : (u(\"resolution\") == \"4k\") ? (u(\"video_input\") == \"video\" ? tier(\"4k_with_video\", ceil((u(\"tokens\") * 2.2352 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"4k\", ceil((u(\"tokens\") * 3.6472 / 1000000) * 500000 - 0.00002) / 500000)) : u(\"video_input\") == \"video\" ? tier(\"480p_720p_with_video\", ceil((u(\"tokens\") * 4.9408 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"480p_720p\", ceil((u(\"tokens\") * 8.2352 / 1000000) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "resolution": {
+          "enum": ["480p", "720p", "1080p", "4k"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "1080p": {
+              "en": "1080p",
+              "zh": "1080p"
+            },
+            "480p": {
+              "en": "480p",
+              "zh": "480p"
+            },
+            "4k": {
+              "en": "4k",
+              "zh": "4k"
+            },
+            "720p": {
+              "en": "720p",
+              "zh": "720p"
+            }
+          }
+        },
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video token unit price",
+            "zh": "视频 Token 单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 12,
+    "model": {
+      "model_name": "shape-12-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "(u(\"resolution\") == \"1080p\") ? (u(\"video_input\") == \"video\" ? tier(\"1080p_with_video\", ceil((u(\"tokens\") * 3.995 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"1080p\", ceil((u(\"tokens\") * 6.545 / 1000000) * 500000 - 0.00002) / 500000)) : (u(\"resolution\") == \"4k\") ? (u(\"video_input\") == \"video\" ? tier(\"4k_with_video\", ceil((u(\"tokens\") * 2.04 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"4k\", ceil((u(\"tokens\") * 3.4 / 1000000) * 500000 - 0.00002) / 500000)) : u(\"video_input\") == \"video\" ? tier(\"480p_720p_with_video\", ceil((u(\"tokens\") * 3.655 / 1000000) * 500000 - 0.00002) / 500000) : tier(\"480p_720p\", ceil((u(\"tokens\") * 5.95 / 1000000) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "resolution": {
+          "enum": ["480p", "720p", "1080p", "4k"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "1080p": {
+              "en": "1080p",
+              "zh": "1080p"
+            },
+            "480p": {
+              "en": "480p",
+              "zh": "480p"
+            },
+            "4k": {
+              "en": "4k",
+              "zh": "4k"
+            },
+            "720p": {
+              "en": "720p",
+              "zh": "720p"
+            }
+          }
+        },
+        "tokens": {
+          "type": "number",
+          "unit": "token",
+          "description": {
+            "en": "Video token unit price",
+            "zh": "视频 Token 单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 13,
+    "model": {
+      "model_name": "shape-13-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "u(\"resolution\") == \"1080p\" ? (u(\"video_input\") == \"video\" ? tier(\"1080p_with_video\", ceil((u(\"seconds\") * 0.122294117648 + u(\"input_seconds\") * 0.122294117648) * 500000 - 0.00002) / 500000) : tier(\"1080p\", ceil((u(\"seconds\") * 0.195897058824) * 500000 - 0.00002) / 500000)) : u(\"video_input\") == \"video\" ? tier(\"4k_with_video\", ceil((u(\"seconds\") * 0.339705882353 + u(\"input_seconds\") * 0.339705882353) * 500000 - 0.00002) / 500000) : tier(\"4k\", ceil((u(\"seconds\") * 0.554852941177) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "input_seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Reference video unit price",
+            "zh": "参考视频单价"
+          }
+        },
+        "resolution": {
+          "enum": ["1080p", "4k"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "1080p": {
+              "en": "1080p",
+              "zh": "1080p"
+            },
+            "4k": {
+              "en": "4k",
+              "zh": "4k"
+            }
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Output video unit price",
+            "zh": "输出视频单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 13,
+    "model": {
+      "model_name": "shape-13-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "u(\"resolution\") == \"1080p\" ? (u(\"video_input\") == \"video\" ? tier(\"1080p_with_video\", ceil((u(\"seconds\") * 0.178911764706 + u(\"input_seconds\") * 0.178911764706) * 500000 - 0.00002) / 500000) : tier(\"1080p\", ceil((u(\"seconds\") * 0.292939705883) * 500000 - 0.00002) / 500000)) : u(\"video_input\") == \"video\" ? tier(\"4k_with_video\", ceil((u(\"seconds\") * 0.480797058824 + u(\"input_seconds\") * 0.480797058824) * 500000 - 0.00002) / 500000) : tier(\"4k\", ceil((u(\"seconds\") * 0.793439705883) * 500000 - 0.00002) / 500000)",
+      "billing_usage_schema": {
+        "input_seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Reference video unit price",
+            "zh": "参考视频单价"
+          }
+        },
+        "resolution": {
+          "enum": ["1080p", "4k"],
+          "description": {
+            "en": "Output video resolution",
+            "zh": "输出视频分辨率"
+          },
+          "enumLabels": {
+            "1080p": {
+              "en": "1080p",
+              "zh": "1080p"
+            },
+            "4k": {
+              "en": "4k",
+              "zh": "4k"
+            }
+          }
+        },
+        "seconds": {
+          "type": "number",
+          "unit": "second",
+          "description": {
+            "en": "Output video unit price",
+            "zh": "输出视频单价"
+          }
+        },
+        "video_input": {
+          "enum": ["none", "video"],
+          "description": {
+            "en": "Reference video input",
+            "zh": "参考视频输入"
+          },
+          "enumLabels": {
+            "none": {
+              "en": "No reference video",
+              "zh": "无参考视频"
+            },
+            "video": {
+              "en": "With reference video",
+              "zh": "有参考视频"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "shape": 14,
+    "model": {
+      "model_name": "shape-14-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "c == 0 ? tier(\"no_usage\", fixed(0.029026)) * image_count : tier(\"base\", ceil((p * 0.225 + c * 22.5 + cr * 0.0225) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 14,
+    "model": {
+      "model_name": "shape-14-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "c == 0 ? tier(\"no_usage\", fixed(0.18)) * image_count : tier(\"base\", ceil((p * 1.5 + c * 90 + cr * 0.15) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 15,
+    "model": {
+      "model_name": "shape-15-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "c == 0 ? (p <= 1 ? tier(\"no_usage\", fixed(1.3125)) * image_count : tier(\"no_output_tokens\", fixed(0.045)) * image_count) : tier(\"base\", ceil((p * 3.75 + c * 22.5 + cr * 0.375 + img * 6) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 15,
+    "model": {
+      "model_name": "shape-15-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "c == 0 ? (p <= 1 ? tier(\"no_usage\", fixed(1.3125)) * image_count : tier(\"no_output_tokens\", fixed(0.045)) * image_count) : tier(\"base\", ceil((p * 3.75 + c * 22.5 + cr * 0.9375 + img * 6) / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 16,
+    "model": {
+      "model_name": "shape-16-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"1k\", fixed(0.012)) * image_count"
+    }
+  },
+  {
+    "shape": 16,
+    "model": {
+      "model_name": "shape-16-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"1k\", fixed(0.024)) * image_count"
+    }
+  },
+  {
+    "shape": 17,
+    "model": {
+      "model_name": "shape-17-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"minutes\", ceil(ceil(ao / 1000) * 147058.82353 / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 18,
+    "model": {
+      "model_name": "shape-18-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "param(\"input\") == nil ? tier(\"no_input\", ceil(10000 * 44.1176470589 / 2 - 0.00002) * 2) : tier(\"chars\", ceil((count(split(param(\"input\"), \"\"), true) + count(split(param(\"input\"), \"\"), # matches \"[\\\\x{10000}-\\\\x{1F2FF}\\\\x{1F650}-\\\\x{1F67F}\\\\x{1F700}-\\\\x{1F8FF}\\\\x{1FA00}-\\\\x{1FA6F}\\\\x{1FB00}-\\\\x{10FFFF}]\")) * 44.1176470589 / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 18,
+    "model": {
+      "model_name": "shape-18-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "param(\"input\") == nil ? tier(\"no_input\", ceil(8192 * 75 / 2 - 0.00002) * 2) : tier(\"chars\", ceil((count(split(param(\"input\"), \"\"), true) + count(split(param(\"input\"), \"\"), # matches \"[\\\\x{2E80}-\\\\x{2FDF}\\\\x{3005}\\\\x{3007}\\\\x{3021}-\\\\x{3029}\\\\x{3038}-\\\\x{303B}\\\\x{3400}-\\\\x{4DBF}\\\\x{4E00}-\\\\x{9FFF}\\\\x{F900}-\\\\x{FAFF}\\\\x{16FE0}-\\\\x{16FFF}\\\\x{20000}-\\\\x{3FFFF}]\")) * 75 / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 19,
+    "model": {
+      "model_name": "shape-19-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "param(\"input\") == nil ? tier(\"no_input\", ceil(5000 * 44.1176470589 / 2 - 0.00002) * 2) : tier(\"chars\", ceil((count(split(param(\"input\"), \"\"), true)) * 44.1176470589 / 2 - 0.00002) * 2)"
+    }
+  },
+  {
+    "shape": 20,
+    "model": {
+      "model_name": "shape-20-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "tier(\"asset\", 0)"
+    }
+  },
+  {
+    "shape": 21,
+    "model": {
+      "model_name": "shape-21-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "param(\"size\") in [\"1K\", \"1k\", \"1.5K\", \"1.5k\"] ? (param(\"image.#\") != nil ? (param(\"image.#\") >= 10 ? tier(\"le_261w+10ref\", fixed(0.051)) : (param(\"image.#\") >= 9 ? tier(\"le_261w+9ref\", fixed(0.04896)) : (param(\"image.#\") >= 8 ? tier(\"le_261w+8ref\", fixed(0.04692)) : (param(\"image.#\") >= 7 ? tier(\"le_261w+7ref\", fixed(0.04488)) : (param(\"image.#\") >= 6 ? tier(\"le_261w+6ref\", fixed(0.04284)) : (param(\"image.#\") >= 5 ? tier(\"le_261w+5ref\", fixed(0.0408)) : (param(\"image.#\") >= 4 ? tier(\"le_261w+4ref\", fixed(0.03876)) : (param(\"image.#\") >= 3 ? tier(\"le_261w+3ref\", fixed(0.03672)) : (param(\"image.#\") >= 2 ? tier(\"le_261w+2ref\", fixed(0.03468)) : (param(\"image.#\") >= 1 ? tier(\"le_261w+1ref\", fixed(0.03264)) : (tier(\"le_261w\", fixed(0.0306))))))))))))) : (param(\"image\") != nil ? tier(\"le_261w+1ref\", fixed(0.03264)) : tier(\"le_261w\", fixed(0.0306)))) : (param(\"image.#\") != nil ? (param(\"image.#\") >= 10 ? tier(\"gt_261w+10ref\", fixed(0.0816)) : (param(\"image.#\") >= 9 ? tier(\"gt_261w+9ref\", fixed(0.07956)) : (param(\"image.#\") >= 8 ? tier(\"gt_261w+8ref\", fixed(0.07752)) : (param(\"image.#\") >= 7 ? tier(\"gt_261w+7ref\", fixed(0.07548)) : (param(\"image.#\") >= 6 ? tier(\"gt_261w+6ref\", fixed(0.07344)) : (param(\"image.#\") >= 5 ? tier(\"gt_261w+5ref\", fixed(0.0714)) : (param(\"image.#\") >= 4 ? tier(\"gt_261w+4ref\", fixed(0.06936)) : (param(\"image.#\") >= 3 ? tier(\"gt_261w+3ref\", fixed(0.06732)) : (param(\"image.#\") >= 2 ? tier(\"gt_261w+2ref\", fixed(0.06528)) : (param(\"image.#\") >= 1 ? tier(\"gt_261w+1ref\", fixed(0.06324)) : (tier(\"gt_261w\", fixed(0.0612))))))))))))) : (param(\"image\") != nil ? tier(\"gt_261w+1ref\", fixed(0.06324)) : tier(\"gt_261w\", fixed(0.0612))))"
+    }
+  },
+  {
+    "shape": 21,
+    "model": {
+      "model_name": "shape-21-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "param(\"size\") in [\"1K\", \"1k\", \"1.5K\", \"1.5k\"] ? (param(\"image.#\") != nil ? (param(\"image.#\") >= 10 ? tier(\"le_261w+10ref\", fixed(0.085)) : (param(\"image.#\") >= 9 ? tier(\"le_261w+9ref\", fixed(0.0782)) : (param(\"image.#\") >= 8 ? tier(\"le_261w+8ref\", fixed(0.0714)) : (param(\"image.#\") >= 7 ? tier(\"le_261w+7ref\", fixed(0.0646)) : (param(\"image.#\") >= 6 ? tier(\"le_261w+6ref\", fixed(0.0578)) : (param(\"image.#\") >= 5 ? tier(\"le_261w+5ref\", fixed(0.051)) : (param(\"image.#\") >= 4 ? tier(\"le_261w+4ref\", fixed(0.0442)) : (param(\"image.#\") >= 3 ? tier(\"le_261w+3ref\", fixed(0.0374)) : (param(\"image.#\") >= 2 ? tier(\"le_261w+2ref\", fixed(0.0306)) : (param(\"image.#\") >= 1 ? tier(\"le_261w+1ref\", fixed(0.0238)) : (tier(\"le_261w\", fixed(0.017))))))))))))) : (param(\"image\") != nil ? tier(\"le_261w+1ref\", fixed(0.0238)) : tier(\"le_261w\", fixed(0.017)))) : (param(\"image.#\") != nil ? (param(\"image.#\") >= 10 ? tier(\"gt_261w+10ref\", fixed(0.09775)) : (param(\"image.#\") >= 9 ? tier(\"gt_261w+9ref\", fixed(0.09095)) : (param(\"image.#\") >= 8 ? tier(\"gt_261w+8ref\", fixed(0.08415)) : (param(\"image.#\") >= 7 ? tier(\"gt_261w+7ref\", fixed(0.07735)) : (param(\"image.#\") >= 6 ? tier(\"gt_261w+6ref\", fixed(0.07055)) : (param(\"image.#\") >= 5 ? tier(\"gt_261w+5ref\", fixed(0.06375)) : (param(\"image.#\") >= 4 ? tier(\"gt_261w+4ref\", fixed(0.05695)) : (param(\"image.#\") >= 3 ? tier(\"gt_261w+3ref\", fixed(0.05015)) : (param(\"image.#\") >= 2 ? tier(\"gt_261w+2ref\", fixed(0.04335)) : (param(\"image.#\") >= 1 ? tier(\"gt_261w+1ref\", fixed(0.03655)) : (tier(\"gt_261w\", fixed(0.02975))))))))))))) : (param(\"image\") != nil ? tier(\"gt_261w+1ref\", fixed(0.03655)) : tier(\"gt_261w\", fixed(0.02975))))"
+    }
+  },
+  {
+    "shape": 22,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-22-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"768p\" ? tier(\"768p\", ceil((u(\"seconds\") * 0.068 + u(\"input_seconds\") * 0.068) * 500000 - 0.00002) / 500000) : (tier(\"2k\", ceil((u(\"seconds\") * 0.1105 + u(\"input_seconds\") * 0.1105) * 500000 - 0.00002) / 500000))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["2k", "768p"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "2k": {
+                  "en": "2k",
+                  "zh": "2k"
+                },
+                "768p": {
+                  "en": "768p",
+                  "zh": "768p"
+                }
+              }
+            },
+            "input_seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Reference video unit price",
+                "zh": "参考视频单价"
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 22,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-22-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"480p\" ? tier(\"480p\", ceil((u(\"seconds\") * 0.05 + u(\"input_seconds\") * 0.0553) * 500000 - 0.00002) / 500000) : (tier(\"768p\", ceil((u(\"seconds\") * 0.08 + u(\"input_seconds\") * 0.143) * 500000 - 0.00002) / 500000))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["480p", "768p"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "480p": {
+                  "en": "480p",
+                  "zh": "480p"
+                },
+                "768p": {
+                  "en": "768p",
+                  "zh": "768p"
+                }
+              }
+            },
+            "input_seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Reference video unit price",
+                "zh": "参考视频单价"
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 23,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-23-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"480p\" ? tier(\"480p\", ceil((u(\"seconds\") * 0.026205882353 + u(\"input_seconds\") * 0.026205882353) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"768p\" ? tier(\"768p\", ceil((u(\"seconds\") * 0.0330882352942 + u(\"input_seconds\") * 0.0330882352942) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p\" ? tier(\"1080p\", ceil((u(\"seconds\") * 0.0441176470589 + u(\"input_seconds\") * 0.0441176470589) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k\" ? tier(\"2k\", ceil((u(\"seconds\") * 0.0551470588236 + u(\"input_seconds\") * 0.0551470588236) * 500000 - 0.00002) / 500000) : (tier(\"4k\", ceil((u(\"seconds\") * 0.0661764705883 + u(\"input_seconds\") * 0.0661764705883) * 500000 - 0.00002) / 500000)))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["1080p", "2k", "480p", "4k", "768p"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p": {
+                  "en": "1080p",
+                  "zh": "1080p"
+                },
+                "2k": {
+                  "en": "2k",
+                  "zh": "2k"
+                },
+                "480p": {
+                  "en": "480p",
+                  "zh": "480p"
+                },
+                "4k": {
+                  "en": "4k",
+                  "zh": "4k"
+                },
+                "768p": {
+                  "en": "768p",
+                  "zh": "768p"
+                }
+              }
+            },
+            "input_seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Reference video unit price",
+                "zh": "参考视频单价"
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 24,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-24-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"480p\" ? tier(\"480p\", ceil((u(\"seconds\") * 0.015) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"768p\" ? tier(\"768p\", ceil((u(\"seconds\") * 0.024) * 500000 - 0.00002) / 500000) : (tier(\"2k\", ceil((u(\"seconds\") * 0.039) * 500000 - 0.00002) / 500000)))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["2k", "480p", "768p"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "2k": {
+                  "en": "2k",
+                  "zh": "2k"
+                },
+                "480p": {
+                  "en": "480p",
+                  "zh": "480p"
+                },
+                "768p": {
+                  "en": "768p",
+                  "zh": "768p"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 24,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-24-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"480p\" ? tier(\"480p\", ceil((u(\"seconds\") * 0.0330882352942) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"720p\" ? tier(\"720p\", ceil((u(\"seconds\") * 0.0661764705883) * 500000 - 0.00002) / 500000) : (tier(\"1080p\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000)))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["1080p", "480p", "720p"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p": {
+                  "en": "1080p",
+                  "zh": "1080p"
+                },
+                "480p": {
+                  "en": "480p",
+                  "zh": "480p"
+                },
+                "720p": {
+                  "en": "720p",
+                  "zh": "720p"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 25,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-25-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "tier(\"input\", ceil(u(\"tokens\") * 0.0463235294118 / 1000000 * 500000 - 0.00002) / 500000)",
+          "billing_usage_schema": {
+            "tokens": {
+              "type": "number",
+              "unit": "token",
+              "description": {
+                "en": "Input token unit price",
+                "zh": "输入 Token 单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 26,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-26-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"avatar_720p\" ? tier(\"avatar_720p\", ceil((u(\"seconds\") * 0.0441176470589) * 500000 - 0.00002) / 500000) : (tier(\"avatar_1080p\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["avatar_720p", "avatar_1080p"]
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 26,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-26-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0330882352942) * 500000 - 0.00002) / 500000) : (tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.0551470588236) * 500000 - 0.00002) / 500000))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["1080p_silent_noref", "720p_silent_noref"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 27,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-27-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "tier(\"img_1k\", ceil(u(\"images\") * 0.0220588235295 * 500000 - 0.00002) / 500000)",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["img_1k"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "img_1k": {
+                  "en": "img_1k",
+                  "zh": "img_1k"
+                }
+              }
+            },
+            "images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "zh": "张"
+              },
+              "description": {
+                "en": "Image unit price",
+                "zh": "图片单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 27,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-27-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "tier(\"img_1k\", ceil(u(\"images\") * 0.0352941176471 * 500000 - 0.00002) / 500000)",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["img_1k"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "img_1k": {
+                  "en": "img_1k",
+                  "zh": "img_1k"
+                }
+              }
+            },
+            "images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "zh": "张"
+              },
+              "description": {
+                "en": "Image unit price",
+                "zh": "图片单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 28,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-28-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"img_1k\" ? tier(\"img_1k\", ceil(u(\"images\") * 0.0220588235295 * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"img_2k\" ? tier(\"img_2k\", ceil(u(\"images\") * 0.0220588235295 * 500000 - 0.00002) / 500000) : (tier(\"img_4k\", ceil(u(\"images\") * 0.0441176470589 * 500000 - 0.00002) / 500000)))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["img_1k", "img_2k", "img_4k"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "img_1k": {
+                  "en": "img_1k",
+                  "zh": "img_1k"
+                },
+                "img_2k": {
+                  "en": "img_2k",
+                  "zh": "img_2k"
+                },
+                "img_4k": {
+                  "en": "img_4k",
+                  "zh": "img_4k"
+                }
+              }
+            },
+            "images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "zh": "张"
+              },
+              "description": {
+                "en": "Image unit price",
+                "zh": "图片单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 29,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-29-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"img_1k\" ? tier(\"img_1k\", ceil(u(\"images\") * 0.0110294117648 * 500000 - 0.00002) / 500000) : (tier(\"img_2k\", ceil(u(\"images\") * 0.0110294117648 * 500000 - 0.00002) / 500000))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["img_1k", "img_2k"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "img_1k": {
+                  "en": "img_1k",
+                  "zh": "img_1k"
+                },
+                "img_2k": {
+                  "en": "img_2k",
+                  "zh": "img_2k"
+                }
+              }
+            },
+            "images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "zh": "张"
+              },
+              "description": {
+                "en": "Image unit price",
+                "zh": "图片单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 29,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-29-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"img_1k\" ? tier(\"img_1k\", ceil(u(\"images\") * 0.0220588235295 * 500000 - 0.00002) / 500000) : (tier(\"img_2k\", ceil(u(\"images\") * 0.0220588235295 * 500000 - 0.00002) / 500000))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": ["img_1k", "img_2k"],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "img_1k": {
+                  "en": "img_1k",
+                  "zh": "img_1k"
+                },
+                "img_2k": {
+                  "en": "img_2k",
+                  "zh": "img_2k"
+                }
+              }
+            },
+            "images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "zh": "张"
+              },
+              "description": {
+                "en": "Image unit price",
+                "zh": "图片单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 30,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-30-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0661764705883) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_noref\" ? tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"720p_silent_ref\" ? tier(\"720p_silent_ref\", ceil((u(\"seconds\") * 0.0992647058824) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_ref\" ? tier(\"1080p_silent_ref\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_noref\" ? tier(\"2k_silent_noref\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_ref\" ? tier(\"2k_silent_ref\", ceil((u(\"seconds\") * 0.198529411765) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"4k_silent_noref\" ? tier(\"4k_silent_noref\", ceil((u(\"seconds\") * 0.198529411765) * 500000 - 0.00002) / 500000) : (tier(\"4k_silent_ref\", ceil((u(\"seconds\") * 0.297794117648) * 500000 - 0.00002) / 500000))))))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_silent_noref",
+                "1080p_silent_ref",
+                "2k_silent_noref",
+                "2k_silent_ref",
+                "4k_silent_noref",
+                "4k_silent_ref",
+                "720p_silent_noref",
+                "720p_silent_ref"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "1080p_silent_ref": {
+                  "en": "1080p_silent_ref",
+                  "zh": "1080p_silent_ref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "2k_silent_ref": {
+                  "en": "2k_silent_ref",
+                  "zh": "2k_silent_ref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "4k_silent_ref": {
+                  "en": "4k_silent_ref",
+                  "zh": "4k_silent_ref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                },
+                "720p_silent_ref": {
+                  "en": "720p_silent_ref",
+                  "zh": "720p_silent_ref"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 30,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-30-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0441176470589) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"multi_elements_720p\" ? tier(\"multi_elements_720p\", ceil((u(\"seconds\") * 0.0661764705883) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_noref\" ? tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.077205882353) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_noref\" ? tier(\"2k_silent_noref\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"multi_elements_1080p\" ? tier(\"multi_elements_1080p\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"multi_elements_2k\" ? tier(\"multi_elements_2k\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"multi_elements_4k\" ? tier(\"multi_elements_4k\", ceil((u(\"seconds\") * 0.158823529412) * 500000 - 0.00002) / 500000) : (tier(\"4k_silent_noref\", ceil((u(\"seconds\") * 0.165441176471) * 500000 - 0.00002) / 500000))))))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_silent_noref",
+                "2k_silent_noref",
+                "4k_silent_noref",
+                "720p_silent_noref",
+                "multi_elements_1080p",
+                "multi_elements_2k",
+                "multi_elements_4k",
+                "multi_elements_720p"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                },
+                "multi_elements_1080p": {
+                  "en": "multi_elements_1080p",
+                  "zh": "multi_elements_1080p"
+                },
+                "multi_elements_2k": {
+                  "en": "multi_elements_2k",
+                  "zh": "multi_elements_2k"
+                },
+                "multi_elements_4k": {
+                  "en": "multi_elements_4k",
+                  "zh": "multi_elements_4k"
+                },
+                "multi_elements_720p": {
+                  "en": "multi_elements_720p",
+                  "zh": "multi_elements_720p"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 31,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-31-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0441176470589) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_noref\" ? tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.077205882353) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_noref\" ? tier(\"2k_silent_noref\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (tier(\"4k_silent_noref\", ceil((u(\"seconds\") * 0.165441176471) * 500000 - 0.00002) / 500000))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_silent_noref",
+                "2k_silent_noref",
+                "4k_silent_noref",
+                "720p_silent_noref"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 31,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-31-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"motion_control_720p\" ? tier(\"motion_control_720p\", ceil((u(\"seconds\") * 0.0992647058824) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_1080p\" ? tier(\"motion_control_1080p\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_2k\" ? tier(\"motion_control_2k\", ceil((u(\"seconds\") * 0.198529411765) * 500000 - 0.00002) / 500000) : (tier(\"motion_control_4k\", ceil((u(\"seconds\") * 0.297794117648) * 500000 - 0.00002) / 500000))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_audio_noref",
+                "1080p_silent_noref",
+                "2k_audio_noref",
+                "2k_silent_noref",
+                "4k_audio_noref",
+                "4k_silent_noref",
+                "720p_silent_noref",
+                "motion_control_1080p",
+                "motion_control_2k",
+                "motion_control_4k",
+                "motion_control_720p"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_audio_noref": {
+                  "en": "1080p_audio_noref",
+                  "zh": "1080p_audio_noref"
+                },
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "2k_audio_noref": {
+                  "en": "2k_audio_noref",
+                  "zh": "2k_audio_noref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "4k_audio_noref": {
+                  "en": "4k_audio_noref",
+                  "zh": "4k_audio_noref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                },
+                "motion_control_1080p": {
+                  "en": "motion_control_1080p",
+                  "zh": "motion_control_1080p"
+                },
+                "motion_control_2k": {
+                  "en": "motion_control_2k",
+                  "zh": "motion_control_2k"
+                },
+                "motion_control_4k": {
+                  "en": "motion_control_4k",
+                  "zh": "motion_control_4k"
+                },
+                "motion_control_720p": {
+                  "en": "motion_control_720p",
+                  "zh": "motion_control_720p"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 32,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-32-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0330882352942) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_noref\" ? tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.0551470588236) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_720p\" ? tier(\"motion_control_720p\", ceil((u(\"seconds\") * 0.0551470588236) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_noref\" ? tier(\"2k_silent_noref\", ceil((u(\"seconds\") * 0.0827205882353) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_1080p\" ? tier(\"motion_control_1080p\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_audio_noref\" ? tier(\"1080p_audio_noref\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"4k_silent_noref\" ? tier(\"4k_silent_noref\", ceil((u(\"seconds\") * 0.123529411765) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_2k\" ? tier(\"motion_control_2k\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_audio_noref\" ? tier(\"2k_audio_noref\", ceil((u(\"seconds\") * 0.165441176471) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_4k\" ? tier(\"motion_control_4k\", ceil((u(\"seconds\") * 0.198529411765) * 500000 - 0.00002) / 500000) : (tier(\"4k_audio_noref\", ceil((u(\"seconds\") * 0.248161764706) * 500000 - 0.00002) / 500000)))))))))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_audio_noref",
+                "1080p_silent_noref",
+                "2k_audio_noref",
+                "2k_silent_noref",
+                "4k_audio_noref",
+                "4k_silent_noref",
+                "720p_silent_noref",
+                "motion_control_1080p",
+                "motion_control_2k",
+                "motion_control_4k",
+                "motion_control_720p"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_audio_noref": {
+                  "en": "1080p_audio_noref",
+                  "zh": "1080p_audio_noref"
+                },
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "2k_audio_noref": {
+                  "en": "2k_audio_noref",
+                  "zh": "2k_audio_noref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "4k_audio_noref": {
+                  "en": "4k_audio_noref",
+                  "zh": "4k_audio_noref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                },
+                "motion_control_1080p": {
+                  "en": "motion_control_1080p",
+                  "zh": "motion_control_1080p"
+                },
+                "motion_control_2k": {
+                  "en": "motion_control_2k",
+                  "zh": "motion_control_2k"
+                },
+                "motion_control_4k": {
+                  "en": "motion_control_4k",
+                  "zh": "motion_control_4k"
+                },
+                "motion_control_720p": {
+                  "en": "motion_control_720p",
+                  "zh": "motion_control_720p"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 32,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-32-2",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0661764705883) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_noref\" ? tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"720p_audio_noref\" ? tier(\"720p_audio_noref\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"720p_silent_ref\" ? tier(\"720p_silent_ref\", ceil((u(\"seconds\") * 0.0992647058824) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_audio_noref\" ? tier(\"1080p_audio_noref\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_noref\" ? tier(\"2k_silent_noref\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_ref\" ? tier(\"1080p_silent_ref\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_audio_noref\" ? tier(\"2k_audio_noref\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_ref\" ? tier(\"2k_silent_ref\", ceil((u(\"seconds\") * 0.165441176471) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"4k_audio_noref\" ? tier(\"4k_audio_noref\", ceil((u(\"seconds\") * 0.330882352942) * 500000 - 0.00002) / 500000) : (tier(\"4k_silent_noref\", ceil((u(\"seconds\") * 0.330882352942) * 500000 - 0.00002) / 500000)))))))))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_audio_noref",
+                "1080p_silent_noref",
+                "1080p_silent_ref",
+                "2k_audio_noref",
+                "2k_silent_noref",
+                "2k_silent_ref",
+                "4k_audio_noref",
+                "4k_silent_noref",
+                "720p_audio_noref",
+                "720p_silent_noref",
+                "720p_silent_ref"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_audio_noref": {
+                  "en": "1080p_audio_noref",
+                  "zh": "1080p_audio_noref"
+                },
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "1080p_silent_ref": {
+                  "en": "1080p_silent_ref",
+                  "zh": "1080p_silent_ref"
+                },
+                "2k_audio_noref": {
+                  "en": "2k_audio_noref",
+                  "zh": "2k_audio_noref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "2k_silent_ref": {
+                  "en": "2k_silent_ref",
+                  "zh": "2k_silent_ref"
+                },
+                "4k_audio_noref": {
+                  "en": "4k_audio_noref",
+                  "zh": "4k_audio_noref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "720p_audio_noref": {
+                  "en": "720p_audio_noref",
+                  "zh": "720p_audio_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                },
+                "720p_silent_ref": {
+                  "en": "720p_silent_ref",
+                  "zh": "720p_silent_ref"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "shape": 33,
+    "plugin_key": "tasks",
+    "model": {
+      "model_name": "shape-33-1",
+      "quota_type": 0,
+      "enable_groups": ["default"],
+      "billing_plugin_variants": [
+        {
+          "plugin_key": "tasks",
+          "plugin_name": "Tasks",
+          "billing_mode": "tiered_expr",
+          "billing_expr": "u(\"bucket\") == \"720p_silent_noref\" ? tier(\"720p_silent_noref\", ceil((u(\"seconds\") * 0.0661764705883) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_silent_noref\" ? tier(\"1080p_silent_noref\", ceil((u(\"seconds\") * 0.0882352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"720p_audio_noref\" ? tier(\"720p_audio_noref\", ceil((u(\"seconds\") * 0.0992647058824) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_720p\" ? tier(\"motion_control_720p\", ceil((u(\"seconds\") * 0.0992647058824) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_silent_noref\" ? tier(\"2k_silent_noref\", ceil((u(\"seconds\") * 0.110294117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"1080p_audio_noref\" ? tier(\"1080p_audio_noref\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_1080p\" ? tier(\"motion_control_1080p\", ceil((u(\"seconds\") * 0.132352941177) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"2k_audio_noref\" ? tier(\"2k_audio_noref\", ceil((u(\"seconds\") * 0.165441176471) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_2k\" ? tier(\"motion_control_2k\", ceil((u(\"seconds\") * 0.198529411765) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"motion_control_4k\" ? tier(\"motion_control_4k\", ceil((u(\"seconds\") * 0.297794117648) * 500000 - 0.00002) / 500000) : (u(\"bucket\") == \"4k_audio_noref\" ? tier(\"4k_audio_noref\", ceil((u(\"seconds\") * 0.330882352942) * 500000 - 0.00002) / 500000) : (tier(\"4k_silent_noref\", ceil((u(\"seconds\") * 0.330882352942) * 500000 - 0.00002) / 500000))))))))))))",
+          "billing_usage_schema": {
+            "bucket": {
+              "enum": [
+                "1080p_audio_noref",
+                "1080p_silent_noref",
+                "2k_audio_noref",
+                "2k_silent_noref",
+                "4k_audio_noref",
+                "4k_silent_noref",
+                "720p_audio_noref",
+                "720p_silent_noref",
+                "motion_control_1080p",
+                "motion_control_2k",
+                "motion_control_4k",
+                "motion_control_720p"
+              ],
+              "description": {
+                "en": "Upstream billing tier",
+                "zh": "计费档"
+              },
+              "enumLabels": {
+                "1080p_audio_noref": {
+                  "en": "1080p_audio_noref",
+                  "zh": "1080p_audio_noref"
+                },
+                "1080p_silent_noref": {
+                  "en": "1080p_silent_noref",
+                  "zh": "1080p_silent_noref"
+                },
+                "2k_audio_noref": {
+                  "en": "2k_audio_noref",
+                  "zh": "2k_audio_noref"
+                },
+                "2k_silent_noref": {
+                  "en": "2k_silent_noref",
+                  "zh": "2k_silent_noref"
+                },
+                "4k_audio_noref": {
+                  "en": "4k_audio_noref",
+                  "zh": "4k_audio_noref"
+                },
+                "4k_silent_noref": {
+                  "en": "4k_silent_noref",
+                  "zh": "4k_silent_noref"
+                },
+                "720p_audio_noref": {
+                  "en": "720p_audio_noref",
+                  "zh": "720p_audio_noref"
+                },
+                "720p_silent_noref": {
+                  "en": "720p_silent_noref",
+                  "zh": "720p_silent_noref"
+                },
+                "motion_control_1080p": {
+                  "en": "motion_control_1080p",
+                  "zh": "motion_control_1080p"
+                },
+                "motion_control_2k": {
+                  "en": "motion_control_2k",
+                  "zh": "motion_control_2k"
+                },
+                "motion_control_4k": {
+                  "en": "motion_control_4k",
+                  "zh": "motion_control_4k"
+                },
+                "motion_control_720p": {
+                  "en": "motion_control_720p",
+                  "zh": "motion_control_720p"
+                }
+              }
+            },
+            "seconds": {
+              "type": "number",
+              "unit": "second",
+              "description": {
+                "en": "Output video unit price",
+                "zh": "输出视频单价"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+]

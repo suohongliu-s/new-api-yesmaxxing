@@ -61,6 +61,7 @@ import { DynamicPricingBreakdown } from '@/features/pricing/components/dynamic-p
 import { usePricingData } from '@/features/pricing/hooks/use-pricing-data'
 import { BILLING_PRICING_VARS } from '@/features/pricing/lib/billing-expr'
 import { pluginUsageSchema } from '@/features/pricing/lib/plugin-pricing'
+import { normalizeBillingExpression } from '@/features/pricing/lib/readable-pricing'
 import { PolicyDecisionRecord } from '@/features/system-settings/request-policies/decision-record'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { formatBillingCurrencyFromUSD } from '@/lib/currency'
@@ -546,6 +547,14 @@ export function DetailsDialog(props: DetailsDialogProps) {
     ),
     other?.admin_info?.task_plugin?.key
   )
+  // Fork: show the plain equivalent of the billed expression (display only).
+  const readableLogExpr =
+    isTieredBilling && other?.expr_b64
+      ? normalizeBillingExpression(
+          decodeBillingExprB64(other.expr_b64),
+          billingUsageSchema
+        )
+      : null
   const hasAudioTokens = other?.ws || other?.audio
   const showTiming = isTimingLogType(props.log.type)
   const showAdminIp =
@@ -1241,13 +1250,16 @@ export function DetailsDialog(props: DetailsDialogProps) {
             )}
             <DynamicPricingBreakdown
               compact
-              billingExpr={decodeBillingExprB64(other.expr_b64)}
+              billingExpr={
+                readableLogExpr?.expr ?? decodeBillingExprB64(other.expr_b64)
+              }
               matchedTierLabel={other.matched_tier}
               matchedBillingUnit={other.billing_unit}
               matchedFixedPrice={other.fixed_price}
               requestRules={other.request_rules}
               hideCacheColumns={!hasAnyCacheTokens(other)}
-              usageSchema={billingUsageSchema}
+              usageSchema={readableLogExpr?.schema ?? billingUsageSchema}
+              unreadableFallback={props.isAdmin ? 'expression' : 'neutral'}
               usageFacts={other.usage_facts}
             />
           </DetailSection>

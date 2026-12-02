@@ -85,6 +85,7 @@ export function withPluginPricing(
     billing_usage_examples: variant.billing_usage_examples,
     billing_plugin_variants: undefined,
     ordinary_pricing: undefined,
+    readable_pricing: variant.readable_pricing,
   }
 }
 
@@ -92,7 +93,11 @@ export function withPluginPricing(
 export function withOrdinaryPricing(model: PricingModel): PricingModel {
   return {
     ...model,
-    billing_usage_schema: undefined,
+    // A usage schema synthesized for displaying the model-level expression
+    // belongs to that expression, not to a plugin.
+    billing_usage_schema: model.readable_pricing?.synthetic
+      ? model.readable_pricing.schema
+      : undefined,
     billing_usage_examples: undefined,
     billing_plugin_variants: undefined,
     ordinary_pricing: undefined,

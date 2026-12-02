@@ -47,6 +47,13 @@ added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
   a marker cookie (console_signed_in=1, no identity or credential) on the
   parent domain so that a site there can link to the console; it is cleared
   on sign-out (web/src/lib/signed-in-marker.ts).
+- Modified 2026-12-02: the model pricing pages and usage logs show billing
+  expressions that round each request up to a billing unit, or that price by
+  time window, characters, audio blocks or request parameters, as readable
+  price tables; the original expression stays available under "Billing
+  formula". Display only, billing is unchanged
+  (web/src/features/pricing/lib/readable-pricing/). Built-in vendor names
+  follow the interface language (web/src/features/pricing/lib/vendor-label.ts).
 
 ==== Third-Party Notices ====
 

@@ -102,7 +102,10 @@ export function ModelPriceCell(props: {
       return (
         <span className='block max-w-full min-w-0'>
           <span className='text-muted-foreground block truncate text-sm'>
-            {t('Special billing expression')}
+            {/* Fork: the public table shows a neutral line, never the formula. */}
+            {props.showExpression === false
+              ? t('Special billing expression')
+              : t('Usage-based pricing')}
           </span>
           {providerCaption && (
             <span className='text-muted-foreground block text-xs'>
@@ -110,11 +113,6 @@ export function ModelPriceCell(props: {
                 .filter(Boolean)
                 .join(' · ')}
             </span>
-          )}
-          {props.showExpression !== false && (
-            <code className='text-muted-foreground mt-1 line-clamp-2 block text-xs break-all whitespace-normal'>
-              {dynamic.rawExpression}
-            </code>
           )}
         </span>
       )

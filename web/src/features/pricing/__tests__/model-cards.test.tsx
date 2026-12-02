@@ -577,7 +577,8 @@ describe('model cards', () => {
     expect(screen.getByText(/480p · 5s ≈/)).toBeVisible()
   })
 
-  it('keeps an unrecognized expression visible with the special billing message', () => {
+  // Fork: the card shows a neutral line; the formula is only on the details page.
+  it('shows an unrecognized expression as neutral usage-based pricing', () => {
     const expression =
       'u("seconds") > 30 ? tier("long", u("seconds") * 0.3) : tier("short", u("seconds") * 0.4)'
     render(
@@ -590,8 +591,9 @@ describe('model cards', () => {
         onClick={vi.fn()}
       />
     )
-    expect(screen.getByText('Special billing expression')).toBeVisible()
-    expect(screen.getByText(expression)).toBeVisible()
+    expect(screen.getByText('Usage-based pricing')).toBeVisible()
+    expect(screen.queryByText('Special billing expression')).toBeNull()
+    expect(screen.queryByText(expression)).toBeNull()
   })
 
   it('keeps browsing and missing metric values available after the metrics request fails', async () => {

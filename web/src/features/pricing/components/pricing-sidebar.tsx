@@ -38,6 +38,7 @@ import {
   getQuotaTypeLabels,
 } from '../constants'
 import { getModelQuotaType, parseTags } from '../lib/filters'
+import { vendorDisplayName } from '../lib/vendor-label'
 import type { PricingModel, PricingVendor } from '../types'
 
 type FilterOption = {
@@ -188,7 +189,7 @@ export const PricingSidebar = memo(function PricingSidebar(
     ...props.vendors
       .map((vendor) => ({
         value: vendor.name,
-        label: vendor.name,
+        label: vendorDisplayName(vendor.name, t),
         count: counts.vendors.get(vendor.name) ?? 0,
         icon: vendor.icon ? getLobeIcon(vendor.icon, 14) : undefined,
       }))

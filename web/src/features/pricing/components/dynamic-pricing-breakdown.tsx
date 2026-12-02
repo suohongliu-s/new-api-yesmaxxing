@@ -87,6 +87,13 @@ type DynamicPricingBreakdownProps = {
    */
   compact?: boolean
   usageSchema?: BillingUsageSchema
+  /**
+   * Fork: what an expression without a price table shows. 'expression' (the
+   * default) keeps the upstream notice with the raw expression; 'neutral'
+   * shows a plain usage-based line; 'hidden' renders nothing because the page
+   * already says so and offers the formula elsewhere.
+   */
+  unreadableFallback?: 'expression' | 'neutral' | 'hidden'
   taskPriceOptions?: Pick<
     DynamicPriceOptions,
     'showRechargePrice' | 'priceRate' | 'usdExchangeRate'
@@ -288,6 +295,7 @@ export function DynamicPricingBreakdown({
   hideCacheColumns = false,
   compact = false,
   usageSchema,
+  unreadableFallback = 'expression',
   taskPriceOptions,
   usageFacts,
 }: DynamicPricingBreakdownProps) {
@@ -340,6 +348,14 @@ export function DynamicPricingBreakdown({
 
   if (!expr) return null
 
+  if (!hasTiers && unreadableFallback === 'hidden') return null
+  if (!hasTiers && unreadableFallback === 'neutral') {
+    return (
+      <p className='text-muted-foreground text-xs'>
+        {t('Usage-based pricing')}
+      </p>
+    )
+  }
   if (!hasTiers) {
     return (
       <section className={cn('min-w-0', !compact && 'py-4')}>

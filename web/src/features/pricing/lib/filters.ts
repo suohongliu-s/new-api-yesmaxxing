@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import i18next from 'i18next'
+
 import {
   SORT_OPTIONS,
   FILTER_ALL,
@@ -37,6 +39,7 @@ import {
 import { isTokenBasedModel } from './model-helpers'
 import { withBasePricing } from './plugin-pricing'
 import { calculateTokenPrice } from './price'
+import { vendorSearchText } from './vendor-label'
 
 // ----------------------------------------------------------------------------
 // Filter Utilities
@@ -57,7 +60,10 @@ export function filterBySearch(
       m.model_name?.toLowerCase().includes(lowerQuery) ||
       m.description?.toLowerCase().includes(lowerQuery) ||
       m.tags?.toLowerCase().includes(lowerQuery) ||
-      m.vendor_name?.toLowerCase().includes(lowerQuery)
+      // Fork: match the stored vendor name and its translated label.
+      vendorSearchText(m.vendor_name, (key) => i18next.t(key))
+        .toLowerCase()
+        .includes(lowerQuery)
   )
 }
 
@@ -87,7 +93,17 @@ export function filterByGroup(
 export function getModelQuotaType(
   listedModel: PricingModel
 ): Exclude<QuotaTypeOption, 'all'> | undefined {
-  const model = withBasePricing(listedModel)
+  const shown = withBasePricing(listedModel)
+  // Fork: classify by the expression the server bills with, not its display form.
+  const model = shown.readable_pricing
+    ? {
+        ...shown,
+        billing_expr: shown.readable_pricing.source,
+        billing_usage_schema: shown.readable_pricing.synthetic
+          ? undefined
+          : shown.billing_usage_schema,
+      }
+    : shown
   // Task-usage models retain their own category.
   if (hasTaskUsageSchema(model)) return QUOTA_TYPES.TASK
 

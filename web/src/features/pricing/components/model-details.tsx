@@ -85,6 +85,7 @@ import {
   withPluginPricing,
 } from '../lib/plugin-pricing'
 import { formatFixedPrice, formatGroupPrice } from '../lib/price'
+import { toDisplayPricingModel } from '../lib/readable-pricing'
 import {
   evaluateTaskUsageExamples,
   getTaskEnumFields,
@@ -96,8 +97,8 @@ import {
   taskPriceLabel,
   taskUsageUnitLabel,
   taskTierConditions,
-  pricingDisplayFallbackKey,
 } from '../lib/task-price-display'
+import { vendorDisplayName } from '../lib/vendor-label'
 import type {
   ModelCapability,
   PriceType,
@@ -108,6 +109,7 @@ import { DynamicPricingBreakdown } from './dynamic-pricing-breakdown'
 import { ModelBillingModeBadge } from './model-billing-mode-badge'
 import { ModelDetailsApi } from './model-details-api'
 import { ModelDetailsPerformance } from './model-details-performance'
+import { ReadablePricingDetails } from './readable-pricing-details'
 
 // ----------------------------------------------------------------------------
 // Local UI helpers
@@ -529,7 +531,9 @@ function ModelBackendProviderSection(props: { model: PricingModel }) {
   if (model.vendor_name) {
     cells.push(
       <CatalogInfoCell key='provider' label={t('Provider')}>
-        <CatalogTextValue>{model.vendor_name}</CatalogTextValue>
+        <CatalogTextValue>
+          {vendorDisplayName(model.vendor_name, t)}
+        </CatalogTextValue>
       </CatalogInfoCell>
     )
   }
@@ -623,7 +627,9 @@ function ModelHeader(props: { model: PricingModel }) {
       </div>
       <div className='mt-1 flex flex-wrap items-center gap-1.5 text-xs'>
         {model.vendor_name && (
-          <span className='text-muted-foreground'>{model.vendor_name}</span>
+          <span className='text-muted-foreground'>
+            {vendorDisplayName(model.vendor_name, t)}
+          </span>
         )}
         <span className='text-muted-foreground/30'>·</span>
         <ModelBillingModeBadge model={model} />
@@ -718,30 +724,13 @@ function PriceSection(props: {
 
   if (dynamicSummary) {
     if (dynamicSummary.isSpecialExpression) {
+      // Fork: a neutral line; the formula is in the collapsed disclosure below.
       return (
         <section>
           <SectionTitle>{t('Base Price')}</SectionTitle>
-          <div className='rounded-lg border border-amber-200/70 bg-amber-50/70 p-3 dark:border-amber-500/20 dark:bg-amber-500/10'>
-            <div className='text-sm font-medium text-amber-800 dark:text-amber-200'>
-              {t('Special billing expression')}
-            </div>
-            <p className='text-muted-foreground mt-1 text-xs'>
-              {t(
-                pricingDisplayFallbackKey(
-                  dynamicSummary.rawExpression,
-                  props.model.billing_usage_schema
-                )
-              )}
-            </p>
-            <div className='mt-3'>
-              <div className='text-muted-foreground mb-1 text-[10px] font-medium tracking-wider uppercase'>
-                {t('Raw expression')}
-              </div>
-              <code className='text-muted-foreground bg-background/80 block max-h-28 overflow-auto rounded-md border px-2 py-1.5 font-mono text-xs break-all'>
-                {dynamicSummary.rawExpression}
-              </code>
-            </div>
-          </div>
+          <p className='text-muted-foreground text-sm'>
+            {t('Usage-based pricing')}
+          </p>
         </section>
       )
     }
@@ -1152,27 +1141,10 @@ function ProviderGroupPricingSection(
             <SectionTitle>{t('Pricing by Group')}</SectionTitle>
           )}
           <AutoGroupChain model={props.model} autoGroups={props.autoGroups} />
-          <div className='rounded-lg border border-amber-200/70 bg-amber-50/70 p-3 dark:border-amber-500/20 dark:bg-amber-500/10'>
-            <div className='text-sm font-medium text-amber-800 dark:text-amber-200'>
-              {t('Special billing expression')}
-            </div>
-            <p className='text-muted-foreground mt-1 text-xs'>
-              {t(
-                pricingDisplayFallbackKey(
-                  props.model.billing_expr || '',
-                  props.model.billing_usage_schema
-                )
-              )}
-            </p>
-            <div className='mt-3'>
-              <div className='text-muted-foreground mb-1 text-[10px] font-medium tracking-wider uppercase'>
-                {t('Raw expression')}
-              </div>
-              <code className='text-muted-foreground bg-background/80 block max-h-28 overflow-auto rounded-md border px-2 py-1.5 font-mono text-xs break-all'>
-                {props.model.billing_expr}
-              </code>
-            </div>
-          </div>
+          {/* Fork: a neutral line; the formula is in the collapsed disclosure. */}
+          <p className='text-muted-foreground text-sm'>
+            {t('Usage-based pricing')}
+          </p>
         </section>
       )
     }
@@ -1552,6 +1524,7 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
               <DynamicPricingBreakdown
                 billingExpr={baseModel.billing_expr}
                 usageSchema={baseModel.billing_usage_schema}
+                unreadableFallback='hidden'
                 taskPriceOptions={{
                   showRechargePrice,
                   priceRate: props.priceRate,
@@ -1568,6 +1541,14 @@ export function ModelDetailsContent(props: ModelDetailsContentProps) {
               usdExchangeRate={props.usdExchangeRate}
               tokenUnit={props.tokenUnit}
               showRechargePrice={showRechargePrice}
+            />
+            <ReadablePricingDetails
+              model={props.model}
+              priceOptions={{
+                showRechargePrice,
+                priceRate: props.priceRate,
+                usdExchangeRate: props.usdExchangeRate,
+              }}
             />
           </section>
 
@@ -1644,7 +1625,9 @@ export function ModelDetails() {
 
   const model = useMemo(() => {
     if (!models || !modelId) return null
-    return models.find((m) => m.model_name === modelId) || null
+    const found = models.find((m) => m.model_name === modelId)
+    // Fork: show billing expressions as readable prices (display only).
+    return found ? toDisplayPricingModel(found) : null
   }, [models, modelId])
 
   const handleBack = () => {

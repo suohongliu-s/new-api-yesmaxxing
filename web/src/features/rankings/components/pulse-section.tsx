@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { vendorDisplayName } from '@/features/pricing/lib/vendor-label'
 import { getLobeIcon } from '@/lib/lobe-icon'
 import { cn } from '@/lib/utils'
 
@@ -109,6 +110,7 @@ function PulseEmpty(props: { label: string }) {
 }
 
 function MoverRow(props: { row: RankingMover; intent: 'up' | 'down' }) {
+  const { t } = useTranslation()
   return (
     <li className='flex items-center gap-3 px-4 py-2'>
       <span className='shrink-0'>{getLobeIcon(props.row.vendor_icon, 20)}</span>
@@ -122,7 +124,7 @@ function MoverRow(props: { row: RankingMover; intent: 'up' | 'down' }) {
         <p className='text-muted-foreground/80 truncate text-[11px]'>
           #{props.row.current_rank} ·{' '}
           <VendorLink vendor={props.row.vendor}>
-            {props.row.vendor.toLowerCase()}
+            {vendorDisplayName(props.row.vendor, t).toLowerCase()}
           </VendorLink>
         </p>
       </div>

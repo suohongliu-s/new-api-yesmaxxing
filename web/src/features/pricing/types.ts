@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import type { ReadablePricingInfo } from './lib/readable-pricing/normalize'
+
 // ----------------------------------------------------------------------------
 // Pricing Types
 // ----------------------------------------------------------------------------
@@ -53,6 +55,8 @@ export type BillingPluginVariant = {
   billing_mode?: 'ratio' | 'tiered_expr'
   billing_usage_schema: BillingUsageSchema
   billing_usage_examples?: BillingUsageExample[]
+  /** Display-only: set by toDisplayPricingModel, never sent to the server. */
+  readable_pricing?: ReadablePricingInfo
 }
 
 export type PricingModel = {
@@ -89,6 +93,11 @@ export type PricingModel = {
   billing_usage_schema?: BillingUsageSchema
   /** Display-only labeled usage vectors for pricing examples. */
   billing_usage_examples?: BillingUsageExample[]
+  /**
+   * Display-only: the original expression and pricing notes when
+   * `billing_expr` was rewritten into a readable equivalent for display.
+   */
+  readable_pricing?: ReadablePricingInfo
   /** Pricing version returned by backend, useful for cache busting */
   pricing_version?: string
   /**

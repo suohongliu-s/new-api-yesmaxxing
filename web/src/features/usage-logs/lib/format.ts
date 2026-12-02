@@ -24,6 +24,7 @@ import {
   splitBillingExprAndRequestRules,
   type ParsedTier,
 } from '@/features/pricing/lib/billing-expr'
+import { normalizeBillingExpression } from '@/features/pricing/lib/readable-pricing'
 import { translateServerText } from '@/lib/server-error-message'
 
 import type { UsageLog } from '../data/schema'
@@ -346,8 +347,11 @@ export function getTieredBillingSummary(
   other: LogOtherData | null
 ): TieredBillingSummary | null {
   if (!other || other.billing_mode !== 'tiered_expr') return null
-  const exprStr = decodeBillingExprB64(other.expr_b64)
-  if (!exprStr) return null
+  const sourceExpr = decodeBillingExprB64(other.expr_b64)
+  if (!sourceExpr) return null
+  // Fork: read the plain equivalent of expressions the readers cannot show.
+  const readable = normalizeBillingExpression(sourceExpr)
+  const exprStr = readable && !readable.schema ? readable.expr : sourceExpr
   const tiers = parseTiersFromExpr(
     splitBillingExprAndRequestRules(exprStr).billingExpr
   )

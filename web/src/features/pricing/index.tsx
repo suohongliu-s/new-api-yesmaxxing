@@ -35,6 +35,7 @@ import {
 import { EXCLUDED_GROUPS, VIEW_MODES } from './constants'
 import { useFilters } from './hooks/use-filters'
 import { usePricingData } from './hooks/use-pricing-data'
+import { toDisplayPricingModel } from './lib/readable-pricing'
 
 export function Pricing() {
   const { t } = useTranslation()
@@ -43,7 +44,7 @@ export function Pricing() {
   )
 
   const {
-    models,
+    models: pricingModels,
     vendors,
     groupRatio,
     usableGroup,
@@ -53,6 +54,11 @@ export function Pricing() {
     priceRate,
     usdExchangeRate,
   } = usePricingData()
+  // Fork: show billing expressions as readable prices (display only).
+  const models = useMemo(
+    () => pricingModels?.map(toDisplayPricingModel),
+    [pricingModels]
+  )
 
   const {
     searchInput,

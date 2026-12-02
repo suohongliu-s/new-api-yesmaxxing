@@ -20,6 +20,7 @@ import type { TOptions } from 'i18next'
 
 import { toIntlLocale } from '@/i18n/languages'
 
+import { describeWeekMinutePredicate } from '../readable-pricing/week-windows'
 import { flattenBinary } from './display'
 import { compileBillingExpression } from './parser'
 import { TIME_FUNCTIONS, type ExpressionNode, type TimeFunction } from './types'
@@ -135,6 +136,8 @@ function describeBillingCondition(
   t: Translate,
   locale: string
 ): Description | null {
+  const week = describeWeekMinutePredicate(node, t, locale)
+  if (week) return { ...week, kind: 'combined' }
   if (node.kind === 'unary' && node.operator === '!') {
     const description = describeBillingCondition(node.operand, t, locale)
     if (!description) return null
