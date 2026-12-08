@@ -256,7 +256,8 @@ describe('Auto group order editor', () => {
         name: 'VIP',
         title: 'Priority access',
         description: 'Priority access',
-        ratio: '3x',
+        // Fork: only a 1x multiplier is shown.
+        ratio: undefined,
       },
       {
         index: '2',
@@ -270,7 +271,7 @@ describe('Auto group order editor', () => {
         name: 'Team',
         title: 'Shared access',
         description: 'Shared access',
-        ratio: '2x',
+        ratio: undefined,
       },
     ])
 

@@ -222,3 +222,43 @@ describe('API key group combobox Auto effect', () => {
     setReducedMotion(false)
   })
 })
+
+describe('API key group combobox ratio badges', () => {
+  test('shows 1x and Auto but hides other ratios such as contract prices', () => {
+    setReducedMotion(true)
+    render(
+      <I18nextProvider i18n={i18n}>
+        <ApiKeyGroupCombobox
+          options={[
+            ...options,
+            {
+              value: 'pg-real-glm',
+              label: 'pg-real-glm',
+              desc: 'Contract price · glm',
+              ratio: 0.7777777777777777,
+            },
+          ]}
+          value='pg-real-glm'
+          onValueChange={() => undefined}
+        />
+      </I18nextProvider>
+    )
+    const trigger = getTrigger()
+    expect(trigger).toHaveTextContent('pg-real-glm')
+    expect(trigger).toHaveTextContent('Contract price · glm')
+    expect(trigger).not.toHaveTextContent(/0\.7777|x$/)
+
+    fireEvent.click(trigger)
+    const contract = getCommandItem('Contract price · glm')
+    expect(contract).not.toHaveTextContent('0.7777')
+    expect(contract.querySelector('[data-slot="badge"]')).toBe(null)
+    expect(
+      within(getCommandItem('User group')).getByText('1x')
+    ).toBeInTheDocument()
+    expect(getCommandItem('Priority group')).not.toHaveTextContent('3x')
+    expect(
+      within(getCommandItem('Global automatic routing')).getByText('Auto')
+    ).toBeInTheDocument()
+    setReducedMotion(false)
+  })
+})

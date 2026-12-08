@@ -54,6 +54,20 @@ added row in THIRD-PARTY-LICENSES.md (the Outfit font) changed:
   formula". Display only, billing is unchanged
   (web/src/features/pricing/lib/readable-pricing/). Built-in vendor names
   follow the interface language (web/src/features/pricing/lib/vendor-label.ts).
+- Modified 2026-12-09: the model pricing pages show the list price struck
+  through and a discount badge (such as "10% off") beside summary prices of
+  models tagged with a retail discount; the viewer's group ratio is included
+  in the discount. Detail pages note the discount above the price tables, and
+  the group pricing tables show each group's discount instead of its ratio.
+  The discount tag is no longer listed or filterable as an ordinary tag
+  (web/src/features/pricing/lib/retail-discount.ts). The group filter no
+  longer shows ratio suffixes. Model cards, the pricing table, model details
+  and the per-group performance table list only the groups the viewer can use
+  (web/src/features/pricing/lib/model-helpers.ts). New API keys start on the
+  automatic group whenever the user may choose it
+  (web/src/features/keys/lib/api-key-form.ts). Group ratio badges in the key
+  group picker, the automatic group order and the key list show only a 1x
+  ratio. Display and form defaults only, billing is unchanged.
 
 ==== Third-Party Notices ====
 

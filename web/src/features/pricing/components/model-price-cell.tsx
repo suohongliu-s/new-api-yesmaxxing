@@ -33,8 +33,10 @@ import {
 import { isTokenBasedModel } from '../lib/model-helpers'
 import { withBasePricing } from '../lib/plugin-pricing'
 import { formatPrice, formatRequestPrice } from '../lib/price'
+import { getRetailDiscount } from '../lib/retail-discount'
 import { taskUsageUnitLabel } from '../lib/task-price-display'
 import type { PricingModel, TokenUnit } from '../types'
+import { DiscountBadge, ListPrice } from './retail-discount'
 
 export type ModelPriceCellOptions = {
   tokenUnit?: TokenUnit
@@ -58,34 +60,46 @@ export function ModelPriceCell(props: {
   const tokenUnit = options.tokenUnit ?? DEFAULT_TOKEN_UNIT
   const tokenUnitLabel = tokenUnit === 'K' ? '1K' : '1M'
   const billingTime = useBillingTime(model.billing_expr)
-  const dynamic = useMemo(
-    () =>
-      getDynamicPricingSummary(model, {
-        priceRate: options.priceRate,
-        usdExchangeRate: options.usdExchangeRate,
-        showRechargePrice: options.showRechargePrice,
-        now: billingTime === undefined ? undefined : new Date(billingTime),
-        tokenUnit,
-        showCurrencySymbol: false,
-        groupRatioMultiplier: getDynamicDisplayGroupRatio(
-          model,
-          options.selectedGroup
-        ),
-      }),
+  const displayGroupRatio = getDynamicDisplayGroupRatio(
+    model,
+    options.selectedGroup
+  )
+  // Fork: list price and discount beside the summary price.
+  const discount = getRetailDiscount(props.model, displayGroupRatio)
+  const listPriceRatio = discount?.listPriceRatio
+  const [dynamic, listDynamic] = useMemo(() => {
+    const dynamicOptions = {
+      priceRate: options.priceRate,
+      usdExchangeRate: options.usdExchangeRate,
+      showRechargePrice: options.showRechargePrice,
+      now: billingTime === undefined ? undefined : new Date(billingTime),
+      tokenUnit,
+      showCurrencySymbol: false,
+      groupRatioMultiplier: displayGroupRatio,
+    }
+    const summary = getDynamicPricingSummary(model, dynamicOptions)
+    const listSummary =
+      summary && listPriceRatio !== undefined
+        ? getDynamicPricingSummary(model, {
+            ...dynamicOptions,
+            groupRatioMultiplier: listPriceRatio,
+          })
+        : null
+    return [summary, listSummary] as const
     // Currency is read indirectly by the price formatter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      model,
-      tokenUnit,
-      options.priceRate,
-      options.usdExchangeRate,
-      options.showRechargePrice,
-      options.selectedGroup,
-      billingTime,
-      currency,
-    ]
-  )
-  let metrics: Array<{ label: string; value: string }>
+  }, [
+    model,
+    tokenUnit,
+    options.priceRate,
+    options.usdExchangeRate,
+    options.showRechargePrice,
+    displayGroupRatio,
+    listPriceRatio,
+    billingTime,
+    currency,
+  ])
+  let metrics: Array<{ label: string; value: string; listValue?: string }>
   const providerCaption = dynamic?.providerCount
     ? t('{{count}} providers', { count: dynamic.providerCount })
     : ''
@@ -101,11 +115,14 @@ export function ModelPriceCell(props: {
     if (dynamic.isSpecialExpression) {
       return (
         <span className='block max-w-full min-w-0'>
-          <span className='text-muted-foreground block truncate text-sm'>
+          <span className='text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm'>
             {/* Fork: the public table shows a neutral line, never the formula. */}
-            {props.showExpression === false
-              ? t('Special billing expression')
-              : t('Usage-based pricing')}
+            <span className='truncate'>
+              {props.showExpression === false
+                ? t('Special billing expression')
+                : t('Usage-based pricing')}
+            </span>
+            <DiscountBadge discount={discount} />
           </span>
           {providerCaption && (
             <span className='text-muted-foreground block text-xs'>
@@ -119,6 +136,12 @@ export function ModelPriceCell(props: {
     }
     const hasRequestPrice = dynamic.primaryEntries.some(
       (entry) => entry.unit === 'request' || entry.unit === 'image'
+    )
+    const listPrices = new Map(
+      (listDynamic?.entries ?? []).map((entry) => [
+        entry.key,
+        entry.formattedRange ?? entry.formatted,
+      ])
     )
     metrics = dynamic.primaryEntries
       .slice(0, hasRequestPrice ? 3 : 2)
@@ -139,6 +162,7 @@ export function ModelPriceCell(props: {
               ? entry.shortLabel
               : t(entry.shortLabel),
           value: `${entry.formattedRange ?? entry.formatted}${suffix}`,
+          listValue: listPrices.get(entry.key),
         }
       })
     if (metrics.length === 0) {
@@ -183,10 +207,35 @@ export function ModelPriceCell(props: {
         </span>
       )
     }
+    const listPrice = (format: (ratio?: number) => string) =>
+      listPriceRatio === undefined ? undefined : format(listPriceRatio)
+    const tokenPrice = (type: 'input' | 'output') => (ratio?: number) =>
+      formatPrice(
+        model,
+        type,
+        tokenUnit,
+        options.showRechargePrice,
+        options.priceRate,
+        options.usdExchangeRate,
+        options.selectedGroup,
+        false,
+        ratio
+      )
+    const requestPrice = (ratio?: number) =>
+      formatRequestPrice(
+        model,
+        options.showRechargePrice,
+        options.priceRate,
+        options.usdExchangeRate,
+        options.selectedGroup,
+        false,
+        ratio
+      )
     if (tokenBased) {
       metrics = [
         {
           label: t('Input'),
+          listValue: listPrice(tokenPrice('input')),
           value: formatPrice(
             model,
             'input',
@@ -200,6 +249,7 @@ export function ModelPriceCell(props: {
         },
         {
           label: t('Output'),
+          listValue: listPrice(tokenPrice('output')),
           value: formatPrice(
             model,
             'output',
@@ -216,6 +266,7 @@ export function ModelPriceCell(props: {
       metrics = [
         {
           label: t('Per-request'),
+          listValue: listPrice(requestPrice),
           value: formatRequestPrice(
             model,
             options.showRechargePrice,
@@ -249,17 +300,34 @@ export function ModelPriceCell(props: {
               className='min-w-0 font-mono text-sm break-words whitespace-normal tabular-nums'
               title={metric.value}
             >
+              {metric.listValue && metric.listValue !== metric.value && (
+                <>
+                  <ListPrice
+                    value={stripPriceUnit(metric.listValue)}
+                    current={stripPriceUnit(metric.value)}
+                  />{' '}
+                </>
+              )}
               {metric.value}
             </span>
           </span>
         ))}
       </span>
-      <span
-        className='text-muted-foreground block text-xs font-normal break-words whitespace-normal sm:truncate'
-        title={caption}
-      >
-        {caption}
+      <span className='flex min-w-0 items-center gap-1.5'>
+        <span
+          className='text-muted-foreground block min-w-0 text-xs font-normal break-words whitespace-normal sm:truncate'
+          title={caption}
+        >
+          {caption}
+        </span>
+        <DiscountBadge discount={discount} />
       </span>
     </span>
   )
+}
+
+/** The price part of a metric value, without its `/unit` suffix. */
+function stripPriceUnit(value: string): string {
+  const slash = value.indexOf('/')
+  return slash === -1 ? value : value.slice(0, slash)
 }

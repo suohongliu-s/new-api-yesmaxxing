@@ -29,6 +29,7 @@ import { StatusBadge } from '@/components/status-badge'
 import { getLobeIcon } from '@/lib/lobe-icon'
 
 import { parseTags } from '../lib/filters'
+import { getVisibleModelGroups, type UsableGroups } from '../lib/model-helpers'
 import { vendorDisplayName } from '../lib/vendor-label'
 import type { PricingModel } from '../types'
 import { CachedPriceCell } from './cached-price-cell'
@@ -39,7 +40,10 @@ import { ModelPriceCell, type ModelPriceCellOptions } from './model-price-cell'
 // Pricing Table Columns
 // ----------------------------------------------------------------------------
 
-export type PricingColumnsOptions = ModelPriceCellOptions
+export type PricingColumnsOptions = ModelPriceCellOptions & {
+  /** Fork: list only the model's groups the viewer can use. */
+  usableGroup?: UsableGroups
+}
 
 export function usePricingColumns(
   options: PricingColumnsOptions = {}
@@ -188,7 +192,7 @@ export function usePricingColumns(
       accessorKey: 'enable_groups',
       header: t('Groups'),
       cell: ({ row }) => {
-        const groups = row.original.enable_groups || []
+        const groups = getVisibleModelGroups(row.original, options.usableGroup)
         return (
           <BadgeListCell
             items={groups.map((group) => (

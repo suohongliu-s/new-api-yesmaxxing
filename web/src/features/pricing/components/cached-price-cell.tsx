@@ -31,8 +31,10 @@ import {
 import { isTokenBasedModel } from '../lib/model-helpers'
 import { withBasePricing } from '../lib/plugin-pricing'
 import { formatPrice, stripTrailingZeros } from '../lib/price'
+import { getRetailDiscount } from '../lib/retail-discount'
 import type { PricingModel } from '../types'
 import type { ModelPriceCellOptions } from './model-price-cell'
+import { ListPrice } from './retail-discount'
 
 export function CachedPriceCell(props: {
   model: PricingModel
@@ -52,29 +54,43 @@ export function CachedPriceCell(props: {
   const model = useMemo(() => withBasePricing(props.model), [props.model])
   const currency = useSystemConfigStore((state) => state.config.currency)
   const billingTime = useBillingTime(model.billing_expr)
-  const dynamicSummary = useMemo(
-    () =>
-      getDynamicPricingSummary(model, {
-        now: billingTime === undefined ? undefined : new Date(billingTime),
-        tokenUnit,
-        showRechargePrice,
-        priceRate,
-        usdExchangeRate,
-        groupRatioMultiplier: getDynamicDisplayGroupRatio(model, selectedGroup),
-      }),
-    // Currency is read indirectly by the price formatter.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      model,
+  const displayGroupRatio = getDynamicDisplayGroupRatio(model, selectedGroup)
+  // Fork: list price beside the cached price; the badge is in the price cell.
+  const listPriceRatio = getRetailDiscount(
+    props.model,
+    displayGroupRatio
+  )?.listPriceRatio
+  const [dynamicSummary, listSummary] = useMemo(() => {
+    const dynamicOptions = {
+      now: billingTime === undefined ? undefined : new Date(billingTime),
       tokenUnit,
       showRechargePrice,
       priceRate,
       usdExchangeRate,
-      selectedGroup,
-      billingTime,
-      currency,
-    ]
-  )
+      groupRatioMultiplier: displayGroupRatio,
+    }
+    const summary = getDynamicPricingSummary(model, dynamicOptions)
+    const list =
+      summary && listPriceRatio !== undefined
+        ? getDynamicPricingSummary(model, {
+            ...dynamicOptions,
+            groupRatioMultiplier: listPriceRatio,
+          })
+        : null
+    return [summary, list] as const
+    // Currency is read indirectly by the price formatter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    model,
+    tokenUnit,
+    showRechargePrice,
+    priceRate,
+    usdExchangeRate,
+    displayGroupRatio,
+    listPriceRatio,
+    billingTime,
+    currency,
+  ])
 
   if (dynamicSummary) {
     if (dynamicSummary.isSpecialExpression) {
@@ -88,6 +104,12 @@ export function CachedPriceCell(props: {
     )
     if (!cacheEntries.length) {
       return <span className='text-muted-foreground/30 text-xs'>—</span>
+    }
+    const listFormatted = (key: string) => {
+      const formatted = listSummary?.entries.find(
+        (entry) => entry.key === key
+      )?.formatted
+      return formatted === undefined ? undefined : stripTrailingZeros(formatted)
     }
 
     return (
@@ -105,6 +127,11 @@ export function CachedPriceCell(props: {
               </span>
             )}
             <span className='font-mono text-sm tabular-nums'>
+              <ListPrice
+                className='mr-1'
+                value={listFormatted(entry.key)}
+                current={stripTrailingZeros(entry.formatted)}
+              />
               {stripTrailingZeros(entry.formatted)}
             </span>
           </div>
@@ -138,9 +165,33 @@ export function CachedPriceCell(props: {
     )
   )
 
+  const listCachedPrice =
+    listPriceRatio === undefined
+      ? undefined
+      : stripTrailingZeros(
+          formatPrice(
+            model,
+            'cache',
+            tokenUnit,
+            showRechargePrice,
+            priceRate,
+            usdExchangeRate,
+            selectedGroup,
+            true,
+            listPriceRatio
+          )
+        )
+
   return (
     <div className='max-w-full min-w-0'>
-      <span className='font-mono text-sm tabular-nums'>{cachedPrice}</span>
+      <span className='font-mono text-sm tabular-nums'>
+        <ListPrice
+          className='mr-1'
+          value={listCachedPrice}
+          current={cachedPrice}
+        />
+        {cachedPrice}
+      </span>
       <div className='text-muted-foreground/50 text-[10px]'>
         / {tokenUnitLabel}
       </div>

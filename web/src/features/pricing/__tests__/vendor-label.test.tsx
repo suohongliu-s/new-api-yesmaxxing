@@ -160,7 +160,7 @@ describe('vendor filters keep the stored name', () => {
           { id: 2, name: 'OpenAI' },
         ]}
         groups={[]}
-        groupRatios={{}}
+        groupDescriptions={{}}
         tags={[]}
         models={models}
         hasActiveFilters={false}

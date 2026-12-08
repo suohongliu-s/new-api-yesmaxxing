@@ -134,6 +134,7 @@ export function ApiKeyGroupCombobox({
               ratio={selectedOption?.ratio}
               isAuto={isAutoSelected}
               shouldReduceMotion={shouldReduceMotion}
+              onlyUnitRatio
             />
           </span>
         </span>
@@ -201,6 +202,7 @@ export function ApiKeyGroupCombobox({
                       ratio={option.ratio}
                       isAuto={isAutoOption}
                       shouldReduceMotion={shouldReduceMotion}
+                      onlyUnitRatio
                     />
                   </CommandItem>
                 )

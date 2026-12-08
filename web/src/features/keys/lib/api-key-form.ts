@@ -119,6 +119,17 @@ export const API_KEY_FORM_DEFAULT_VALUES: ApiKeyFormValues = {
   tokenCount: 1,
 }
 
+/**
+ * Fork: a new key starts on `auto` whenever the user may choose it. Only
+ * contract customers have `auto`, and their keys must route through it; the
+ * site-wide `default_use_auto_group` switch is not consulted.
+ */
+export function shouldPreselectAutoGroup(
+  groups: ReadonlyArray<{ value: string }>
+): boolean {
+  return groups.some((group) => group.value === 'auto')
+}
+
 export function getApiKeyFormDefaultValues(
   defaultUseAutoGroup: boolean
 ): ApiKeyFormValues {

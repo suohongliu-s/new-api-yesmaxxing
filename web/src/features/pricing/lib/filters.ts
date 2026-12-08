@@ -39,6 +39,7 @@ import {
 import { isTokenBasedModel } from './model-helpers'
 import { withBasePricing } from './plugin-pricing'
 import { calculateTokenPrice } from './price'
+import { stripRetailDiscountTags } from './retail-discount'
 import { vendorSearchText } from './vendor-label'
 
 // ----------------------------------------------------------------------------
@@ -274,7 +275,8 @@ export function filterAndSortModels(
  */
 export function parseTags(tagsString?: string): string[] {
   if (!tagsString) return []
-  return tagsString
+  // Fork: discount labels (`10% off`) show as a price badge, not as tags.
+  return stripRetailDiscountTags(tagsString)
     .split(/[,;|\s]+/)
     .map((t) => t.trim())
     .filter(Boolean)

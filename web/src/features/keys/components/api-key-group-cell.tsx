@@ -44,8 +44,12 @@ export function ApiKeyGroupCell(props: ApiKeyGroupCellProps) {
 
   const group = props.group?.trim() || ''
   if (group !== 'auto') {
+    // Fork: only a 1x multiplier is shown; other ratios (contract prices)
+    // are relative to the retail price and read as noise to customers.
     const ratio =
-      group && typeof props.ratio === 'number' ? props.ratio : undefined
+      group && typeof props.ratio === 'number' && props.ratio === 1
+        ? props.ratio
+        : undefined
     return (
       <TruncatedCell
         className={isMobile ? 'w-full' : 'max-w-50'}

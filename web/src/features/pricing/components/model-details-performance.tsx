@@ -41,6 +41,7 @@ import { requireServerSuccess } from '@/lib/server-error-message'
 import { cn } from '@/lib/utils'
 
 import type { UptimeDayPoint } from '../lib/mock-stats'
+import { getVisibleModelGroups, type UsableGroups } from '../lib/model-helpers'
 import type { PricingModel } from '../types'
 import { LatencyTrendChart, UptimeTrendChart } from './model-details-charts'
 import { UptimeSparkline } from './model-details-uptime-sparkline'
@@ -121,7 +122,11 @@ function toGroupUptimeSeries(group: PerformanceGroup): UptimeDayPoint[] {
   })
 }
 
-export function ModelDetailsPerformance(props: { model: PricingModel }) {
+export function ModelDetailsPerformance(props: {
+  model: PricingModel
+  /** Fork: list only the groups the viewer can use. */
+  usableGroup?: UsableGroups
+}) {
   const { t } = useTranslation()
   const metricsQuery = useQuery({
     queryKey: ['perf-metrics', props.model.model_name],
@@ -129,10 +134,16 @@ export function ModelDetailsPerformance(props: { model: PricingModel }) {
       requireServerSuccess(await getPerfMetrics(props.model.model_name, 24)),
     staleTime: 60 * 1000,
   })
-  const groups = useMemo(
-    () => metricsQuery.data?.data.groups ?? [],
-    [metricsQuery.data]
-  )
+  const groups = useMemo(() => {
+    const all = metricsQuery.data?.data.groups ?? []
+    const visible = new Set(
+      getVisibleModelGroups(
+        { enable_groups: all.map((group) => group.group) },
+        props.usableGroup
+      )
+    )
+    return all.filter((group) => visible.has(group.group))
+  }, [metricsQuery.data, props.usableGroup])
   const summary = metricsQuery.data?.data.summary
   const series = useMemo(
     () => metricsQuery.data?.data.series ?? [],

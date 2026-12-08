@@ -75,12 +75,24 @@ type GroupRatioBadgeProps = {
   isAuto?: boolean
   ratio: GroupRatio
   shouldReduceMotion?: boolean
+  /**
+   * Fork: show numeric ratios only when they equal 1. Contract groups carry
+   * ratios relative to the retail price, which read as noise to customers.
+   */
+  onlyUnitRatio?: boolean
 }
 
 export function GroupRatioBadge(props: GroupRatioBadgeProps) {
   const { t } = useTranslation()
 
   if (props.ratio === undefined || props.ratio === null || props.ratio === '') {
+    return null
+  }
+  if (
+    props.onlyUnitRatio &&
+    typeof props.ratio === 'number' &&
+    props.ratio !== 1
+  ) {
     return null
   }
 

@@ -46,6 +46,8 @@ type FilterOption = {
   label: string
   count?: number
   suffix?: string
+  /** Hover text; defaults to the label. */
+  title?: string
   icon?: ReactNode
 }
 
@@ -69,20 +71,13 @@ export interface PricingSidebarProps {
   onTagChange: (value: string) => void
   vendors: PricingVendor[]
   groups: string[]
-  groupRatios?: Record<string, number>
+  /** Fork: group descriptions shown on hover, from `usable_group`. */
+  groupDescriptions?: Record<string, string>
   tags: string[]
   models: PricingModel[]
   hasActiveFilters: boolean
   onClearFilters: () => void
   className?: string
-}
-
-function formatGroupRatio(ratio: number | undefined): string | undefined {
-  if (ratio == null) return undefined
-  const formatted = Number.isInteger(ratio)
-    ? ratio.toString()
-    : ratio.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')
-  return `x${formatted}`
 }
 
 function FilterChip(props: {
@@ -98,7 +93,7 @@ function FilterChip(props: {
       onClick={props.onClick}
       aria-pressed={props.active}
       className='h-auto max-w-full gap-1.5 px-2 py-1 text-xs'
-      title={props.option.label}
+      title={props.option.title ?? props.option.label}
     >
       {props.option.icon && (
         <span className='shrink-0'>{props.option.icon}</span>
@@ -201,11 +196,16 @@ export const PricingSidebar = memo(function PricingSidebar(
       value: FILTER_ALL,
       label: t('All Groups'),
     },
-    ...props.groups.map((group) => ({
-      value: group,
-      label: group,
-      suffix: formatGroupRatio(props.groupRatios?.[group]),
-    })),
+    // Fork: no ratio suffix; ratios are relative to the retail price, which
+    // reads as a contradiction beside discounts off the list price.
+    ...props.groups.map((group) => {
+      const description = props.groupDescriptions?.[group]?.trim()
+      return {
+        value: group,
+        label: group,
+        title: description ? `${group} · ${description}` : group,
+      }
+    }),
   ]
 
   const quotaOptions: FilterOption[] = [

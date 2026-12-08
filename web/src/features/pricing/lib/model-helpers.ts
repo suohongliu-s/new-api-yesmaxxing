@@ -39,6 +39,26 @@ export function getAvailableGroups(
     .filter((g) => modelEnableGroups.includes(g))
 }
 
+/** Groups the viewer can use, keyed by group name (`usable_group`). */
+export type UsableGroups = Record<string, { desc: string; ratio: number }>
+
+/**
+ * Fork: the model's groups the viewer can use, so other customers' groups are
+ * not listed. `auto` does not count as a usable group. Without usable groups
+ * (signed out, or not loaded) every enabled group is listed, as before.
+ */
+export function getVisibleModelGroups(
+  model: Pick<PricingModel, 'enable_groups'>,
+  usableGroup?: UsableGroups | null
+): string[] {
+  const groups = Array.isArray(model.enable_groups) ? model.enable_groups : []
+  if (!usableGroup || Object.keys(usableGroup).length === 0) return groups
+  return groups.filter(
+    (group) =>
+      !EXCLUDED_GROUPS.includes(group) && Object.hasOwn(usableGroup, group)
+  )
+}
+
 /**
  * Read a configured group ratio while preserving valid zero ratios.
  */

@@ -23,6 +23,7 @@ import { apiKeySchema, type ApiKey } from '../../types'
 import {
   getApiKeyFormDefaultValues,
   getApiKeyFormSchema,
+  shouldPreselectAutoGroup,
   transformApiKeyToFormDefaults,
   transformFormDataToPayload,
 } from '../api-key-form'
@@ -208,4 +209,14 @@ describe('API key user quota query form mapping', () => {
       )
     }
   )
+})
+
+describe('shouldPreselectAutoGroup', () => {
+  test('preselects auto whenever the user may choose it', () => {
+    expect(
+      shouldPreselectAutoGroup([{ value: 'auto' }, { value: 'pg-real-glm' }])
+    ).toBe(true)
+    expect(shouldPreselectAutoGroup([{ value: 'default' }])).toBe(false)
+    expect(shouldPreselectAutoGroup([])).toBe(false)
+  })
 })

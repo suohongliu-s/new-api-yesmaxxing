@@ -49,24 +49,33 @@ const originalGet = apiClient.get
 const originalPost = apiClient.post
 let renderedDrawer: RenderedDrawer | null = null
 
-function installApiFixtures(createdPayloads: Array<Record<string, unknown>>) {
+type GroupFixture = Record<string, { desc: string; ratio: number | string }>
+const DEFAULT_GROUP_FIXTURE: GroupFixture = {
+  auto: { desc: 'Automatic routing', ratio: 'auto' },
+  default: { desc: 'Standard access', ratio: 1 },
+  vip: { desc: 'Priority access', ratio: 2 },
+}
+type DrawerFixtureOptions = {
+  defaultUseAutoGroup?: boolean
+  groups?: GroupFixture
+}
+
+function installApiFixtures(
+  createdPayloads: Array<Record<string, unknown>>,
+  options: DrawerFixtureOptions = {}
+) {
+  const defaultUseAutoGroup = options.defaultUseAutoGroup ?? true
+  const groups = options.groups ?? DEFAULT_GROUP_FIXTURE
   apiClient.get = async (url) => {
     switch (url) {
       case '/api/status':
-        return { data: { data: { default_use_auto_group: true } } }
+        return {
+          data: { data: { default_use_auto_group: defaultUseAutoGroup } },
+        }
       case '/api/user/models':
         return { data: { success: true, data: [] } }
       case '/api/user/self/groups':
-        return {
-          data: {
-            success: true,
-            data: {
-              auto: { desc: 'Automatic routing', ratio: 'auto' },
-              default: { desc: 'Standard access', ratio: 1 },
-              vip: { desc: 'Priority access', ratio: 2 },
-            },
-          },
-        }
+        return { data: { success: true, data: groups } }
       case '/api/token/auto-groups':
         return {
           data: {
@@ -86,14 +95,16 @@ function installApiFixtures(createdPayloads: Array<Record<string, unknown>>) {
   }
 }
 
-async function renderCreateDrawer(): Promise<void> {
+async function renderCreateDrawer(
+  options: DrawerFixtureOptions = {}
+): Promise<void> {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   })
   const freshAt = Date.now() + 60_000
   queryClient.setQueryData(
     ['status'],
-    { default_use_auto_group: true },
+    { default_use_auto_group: options.defaultUseAutoGroup ?? true },
     { updatedAt: freshAt }
   )
   queryClient.setQueryData(
@@ -103,14 +114,7 @@ async function renderCreateDrawer(): Promise<void> {
   )
   queryClient.setQueryData(
     ['user-groups'],
-    {
-      success: true,
-      data: {
-        auto: { desc: 'Automatic routing', ratio: 'auto' },
-        default: { desc: 'Standard access', ratio: 1 },
-        vip: { desc: 'Priority access', ratio: 2 },
-      },
-    },
+    { success: true, data: options.groups ?? DEFAULT_GROUP_FIXTURE },
     { updatedAt: freshAt }
   )
   queryClient.setQueryData(
@@ -278,6 +282,47 @@ describe('API keys mutate drawer Auto group integration', () => {
     fireEvent.click(findButton('Save changes', true))
     await waitFor(() => expect(createdPayloads).toHaveLength(1))
     expect(createdPayloads[0]?.auto_groups).toEqual(['vip'])
+  })
+})
+
+describe('API key default group', () => {
+  test('preselects auto when the user may choose it, even with the site default off', async () => {
+    const createdPayloads: Array<Record<string, unknown>> = []
+    const options = {
+      defaultUseAutoGroup: false,
+      groups: {
+        auto: { desc: 'Automatic routing', ratio: 'auto' },
+        'pg-real-glm': {
+          desc: 'Contract price · glm',
+          ratio: 0.7777777777777777,
+        },
+      },
+    }
+    installApiFixtures(createdPayloads, options)
+    await renderCreateDrawer(options)
+
+    expect(getControlByLabel('Group').textContent).toContain('auto')
+    changeInput(getControlByLabel('Name'), 'contract')
+    fireEvent.click(findButton('Save changes', true))
+    await waitFor(() => expect(createdPayloads).toHaveLength(1))
+    expect(createdPayloads[0]?.group).toBe('auto')
+  })
+
+  test('keeps an ordinary user without auto on the user group, as before', async () => {
+    const createdPayloads: Array<Record<string, unknown>> = []
+    const options = {
+      defaultUseAutoGroup: true,
+      groups: { default: { desc: 'Standard access', ratio: 1 } },
+    }
+    installApiFixtures(createdPayloads, options)
+    await renderCreateDrawer(options)
+
+    // Unchanged: no group is preselected, the key uses the user's own group.
+    expect(getControlByLabel('Group').textContent).not.toContain('auto')
+    changeInput(getControlByLabel('Name'), 'retail')
+    fireEvent.click(findButton('Save changes', true))
+    await waitFor(() => expect(createdPayloads).toHaveLength(1))
+    expect(createdPayloads[0]?.group).toBe('')
   })
 })
 

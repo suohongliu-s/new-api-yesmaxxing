@@ -98,9 +98,7 @@ describe('API key group table cell', () => {
   })
 
   test.each([
-    [0.8, 'bg-info/10', 'text-info', 'border-info/30'],
     [1, 'bg-muted', 'text-muted-foreground', 'border-muted-foreground/30'],
-    [3, 'bg-warning/10', 'text-warning', 'border-warning/30'],
   ])(
     'preserves the original %s multiplier color in the compact layout',
     (ratio, background, color, border) => {
@@ -123,6 +121,19 @@ describe('API key group table cell', () => {
     }
   )
 
+  // Fork: ratios other than 1 (contract prices) are not shown.
+  test.each([0.8, 0.7777777777777777, 3])(
+    'shows no multiplier for a %s ratio',
+    (ratio) => {
+      const { container } = render(
+        <CellHarness group='pg-real-glm' ratio={ratio} />
+      )
+      expect(screen.getByText('pg-real-glm')).toBeInTheDocument()
+      expect(container).not.toHaveTextContent(`${ratio}x`)
+      expect(container.querySelector('[data-slot="badge"]')).toBeNull()
+    }
+  )
+
   test('labels the user group multiplier as inherited without inventing a numeric value', async () => {
     render(<CellHarness group='' />)
     expect(screen.getByText('User Group')).toBeInTheDocument()
@@ -136,13 +147,13 @@ describe('API key group table cell', () => {
     expect(await screen.findByText('Follow user group')).toBeVisible()
   })
 
-  test('keeps a long group name and exact multiplier available through keyboard focus', async () => {
+  test('keeps a long group name available through keyboard focus without a non-1 multiplier', async () => {
     const groupName = 'production-with-a-very-long-custom-group-name'
     render(<CellHarness group={groupName} ratio={12.345678} />)
     expect(
       screen.getByText(groupName).closest('[data-slot="tooltip-trigger"]')
     ).toHaveClass('max-w-50')
-    expect(screen.getByText('12.345678x')).toBeInTheDocument()
+    expect(screen.queryByText('12.345678x')).not.toBeInTheDocument()
     await userEvent.tab()
     expect(
       await screen.findByText(groupName, {

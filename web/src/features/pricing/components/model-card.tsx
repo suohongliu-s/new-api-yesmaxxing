@@ -37,14 +37,20 @@ import {
   isUnconfiguredTaskUsageModel,
 } from '../lib/dynamic-price'
 import { parseTags } from '../lib/filters'
-import { isTokenBasedModel } from '../lib/model-helpers'
+import {
+  getVisibleModelGroups,
+  isTokenBasedModel,
+  type UsableGroups,
+} from '../lib/model-helpers'
 import { withBasePricing } from '../lib/plugin-pricing'
 import { formatPrice, formatRequestPrice } from '../lib/price'
+import { getRetailDiscount } from '../lib/retail-discount'
 import { taskPriceLabel, taskUsageUnitLabel } from '../lib/task-price-display'
 import { vendorDisplayName } from '../lib/vendor-label'
 import type { PricingModel, PriceType, TokenUnit } from '../types'
 import { ModelBillingModeBadge } from './model-billing-mode-badge'
 import { ModelPerfBadge, type ModelPerfBadgeData } from './model-perf-badge'
+import { DiscountBadge, ListPrice } from './retail-discount'
 
 export interface ModelCardProps {
   model: PricingModel
@@ -55,6 +61,8 @@ export interface ModelCardProps {
   showRechargePrice?: boolean
   selectedGroup?: string
   perf?: ModelPerfBadgeData
+  /** Fork: list only the model's groups the viewer can use. */
+  usableGroup?: UsableGroups
 }
 
 export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
@@ -68,7 +76,7 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   const isTokenBased = isTokenBasedModel(model)
   const tokenUnitLabel = tokenUnit === 'K' ? '1K' : '1M'
   const tags = parseTags(props.model.tags)
-  const groups = props.model.enable_groups || []
+  const groups = getVisibleModelGroups(props.model, props.usableGroup)
   const endpoints = props.model.supported_endpoint_types || []
   const modelIconKey = props.model.icon || props.model.vendor_icon
   const modelIcon = modelIconKey ? getLobeIcon(modelIconKey, 28) : null
@@ -104,6 +112,32 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [model, dynamicPriceOptions, currency]
   )
+  // Fork: list price and discount beside the summary price.
+  const discount = getRetailDiscount(
+    props.model,
+    dynamicPriceOptions.groupRatioMultiplier
+  )
+  const listPrices = useMemo(() => {
+    if (!discount || !dynamicSummary) return null
+    const listSummary = getDynamicPricingSummary(model, {
+      ...dynamicPriceOptions,
+      groupRatioMultiplier: discount.listPriceRatio,
+    })
+    return new Map(
+      (listSummary?.entries ?? []).map((entry) => [
+        entry.key,
+        entry.formattedRange ?? entry.formatted,
+      ])
+    )
+    // Currency is read indirectly by the price formatter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    model,
+    dynamicPriceOptions,
+    dynamicSummary,
+    discount?.listPriceRatio,
+    currency,
+  ])
   const cardExamplePrice = useMemo(
     () => getCardExamplePrice(model, dynamicPriceOptions),
     // Currency is read indirectly by the price formatter.
@@ -167,6 +201,10 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
                     </span>
                   )}
                   <span className='flex flex-wrap items-baseline gap-x-1 font-mono text-sm font-semibold tabular-nums'>
+                    <ListPrice
+                      value={listPrices?.get(entry.key)}
+                      current={entry.formattedRange ?? entry.formatted}
+                    />
                     <span>{entry.formattedRange ?? entry.formatted}</span>
                     <span className='text-muted-foreground text-xs font-normal whitespace-nowrap'>
                       {' '}
@@ -230,6 +268,31 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
       <div key={price.type} className='flex min-w-0 flex-col gap-1'>
         <span className='text-muted-foreground text-xs'>{price.label}</span>
         <span className='font-mono text-sm font-semibold tabular-nums'>
+          {discount && (
+            <ListPrice
+              className='mr-1'
+              value={formatPrice(
+                model,
+                price.type,
+                tokenUnit,
+                showRechargePrice,
+                priceRate,
+                usdExchangeRate,
+                props.selectedGroup,
+                true,
+                discount.listPriceRatio
+              )}
+              current={formatPrice(
+                model,
+                price.type,
+                tokenUnit,
+                showRechargePrice,
+                priceRate,
+                usdExchangeRate,
+                props.selectedGroup
+              )}
+            />
+          )}
           {formatPrice(
             model,
             price.type,
@@ -250,6 +313,27 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
     priceSummary = (
       <div className='col-span-full flex min-w-0 flex-col gap-1'>
         <span className='font-mono text-sm font-semibold tabular-nums'>
+          {discount && (
+            <ListPrice
+              className='mr-1'
+              value={formatRequestPrice(
+                model,
+                showRechargePrice,
+                priceRate,
+                usdExchangeRate,
+                props.selectedGroup,
+                true,
+                discount.listPriceRatio
+              )}
+              current={formatRequestPrice(
+                model,
+                showRechargePrice,
+                priceRate,
+                usdExchangeRate,
+                props.selectedGroup
+              )}
+            />
+          )}
           {formatRequestPrice(
             model,
             showRechargePrice,
@@ -330,7 +414,10 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
           aria-label={t('Pricing')}
           className='mt-auto flex min-w-0 flex-col gap-1.5'
         >
-          <ModelBillingModeBadge model={props.model} appearance='caption' />
+          <div className='flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1'>
+            <ModelBillingModeBadge model={props.model} appearance='caption' />
+            <DiscountBadge discount={discount} />
+          </div>
           {dynamicSummary?.providerCount && (
             <span className='text-muted-foreground text-xs break-words'>
               {t('{{count}} providers', {

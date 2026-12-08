@@ -110,6 +110,16 @@ export function Pricing() {
       ),
     [usableGroup]
   )
+  const groupDescriptions = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(usableGroup || {}).map(([group, info]) => [
+          group,
+          info?.desc ?? '',
+        ])
+      ),
+    [usableGroup]
+  )
 
   const handleClearAll = useCallback(() => {
     clearFilters()
@@ -137,6 +147,7 @@ export function Pricing() {
           tokenUnit={tokenUnit}
           showRechargePrice={showRechargePrice}
           selectedGroup={groupFilter}
+          usableGroup={usableGroup}
         />
       )
     }
@@ -150,6 +161,7 @@ export function Pricing() {
         showRechargePrice={showRechargePrice}
         selectedGroup={groupFilter}
         onModelClick={handleModelClick}
+        usableGroup={usableGroup}
       />
     )
   }
@@ -223,7 +235,7 @@ export function Pricing() {
               onTagChange={setTagFilter}
               vendors={vendors || []}
               groups={availableGroups}
-              groupRatios={groupRatio}
+              groupDescriptions={groupDescriptions}
               tags={availableTags}
               models={models || []}
               hasActiveFilters={hasActiveFilters}
@@ -255,7 +267,7 @@ export function Pricing() {
                 onTagChange={setTagFilter}
                 vendors={vendors || []}
                 groups={availableGroups}
-                groupRatios={groupRatio}
+                groupDescriptions={groupDescriptions}
                 tags={availableTags}
                 models={models || []}
                 hasActiveFilters={hasActiveFilters}
